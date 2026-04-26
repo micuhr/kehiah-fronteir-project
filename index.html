@@ -180,10 +180,184 @@
       </div>
     </section>
 
+    <!-- Destinations -->
+    <section id="destinations" class="rule-top px-5 sm:px-8">
+      <div class="max-w-wide mx-auto py-20 sm:py-28">
+        <div class="flex items-end justify-between flex-wrap gap-4 mb-10">
+          <div>
+            <p class="text-xs uppercase tracking-[0.2em] text-wine mb-3">The destinations</p>
+            <h2 class="font-serif-display text-4xl sm:text-5xl text-ink leading-tight">
+              Cities under investigation.
+            </h2>
+            <p class="text-inksoft mt-3 max-w-measure leading-relaxed">
+              Each is a working dossier. Edit fields, add infrastructure,
+              argue in the threads. Status reflects where the kehillah's discussion stands.
+            </p>
+          </div>
+          <div class="text-xs text-muted">
+            <span class="pill text-muted">Proposed</span>
+            <span class="pill text-inksoft ml-1">Investigating</span>
+            <span class="pill text-wine ml-1">Debated</span>
+            <span class="pill ml-1" style="color:#3F6B3F">Promising</span>
+            <span class="pill ml-1" style="color:#8A3A3A">Not viable</span>
+          </div>
+        </div>
+
+        <div id="destinations-grid"
+             class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- cards rendered by JS -->
+        </div>
+      </div>
+    </section>
+
   </main>
 
+  <template id="card-template">
+    <a class="card group block bg-paper border border-rule p-6 hover:border-ink transition-colors no-underline">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="card-name font-serif-display text-2xl text-ink leading-tight"></h3>
+          <p class="card-country text-xs uppercase tracking-[0.18em] text-muted mt-1"></p>
+        </div>
+        <span class="card-status pill"></span>
+      </div>
+      <p class="card-pitch text-inksoft text-sm mt-5 leading-relaxed"></p>
+      <p class="card-savings font-serif-display italic text-wine text-base mt-4"></p>
+      <div class="rule-top mt-6 pt-4 flex items-center justify-between text-xs text-muted">
+        <span><span class="card-interest font-medium text-ink"></span> couples interested</span>
+        <span><span class="card-posts font-medium text-ink"></span> posts</span>
+      </div>
+    </a>
+  </template>
+
+  <template id="card-propose-template">
+    <a href="#/propose"
+       class="block bg-paperalt/60 border border-dashed border-rule p-6 hover:border-wine hover:bg-paperalt transition-colors no-underline flex flex-col justify-center items-start min-h-[14rem]">
+      <span class="pill text-wine">Propose</span>
+      <h3 class="font-serif-display text-2xl text-ink mt-4 leading-tight">
+        Know somewhere we&rsquo;re missing?
+      </h3>
+      <p class="text-inksoft text-sm mt-3 leading-relaxed">
+        Add a destination dossier. Even a rough draft helps the next person.
+      </p>
+      <span class="text-wine text-sm mt-5">Propose a destination &rarr;</span>
+    </a>
+  </template>
+
   <script>
-    // App bootstrap will live here in later steps.
+    // -----------------------------------------------------------
+    // Hardcoded seed destinations (will move to seed.js / Supabase)
+    // -----------------------------------------------------------
+    const SEED_DESTINATIONS = [
+      {
+        slug: 'mexico-city', name: 'Mexico City', country: 'Mexico',
+        status: 'INVESTIGATING',
+        pitch: 'Long-established kehillos in Polanco and Tecamachalco. Multiple kollelim, robust kashrus, full chinuch ladder. Strong dollar, growing remote-work base.',
+        savings_text: '~55–60% lower cost of living vs Lakewood',
+        interest: 14, posts: 23
+      },
+      {
+        slug: 'buenos-aires', name: 'Buenos Aires', country: 'Argentina',
+        status: 'DEBATED',
+        pitch: 'One of the largest frum populations in Latin America. Multiple kollelim, kosher restaurants, schools across the hashkafa spectrum. Currency volatility cuts both ways.',
+        savings_text: '~60–65% lower (USD-denominated income)',
+        interest: 9, posts: 18
+      },
+      {
+        slug: 'panama-city', name: 'Panama City', country: 'Panama',
+        status: 'PROMISING',
+        pitch: 'Compact, established Sephardi kehillah. USD economy, EST/CST time zones, no language barrier for remote work, smooth banking.',
+        savings_text: '~45–55% lower cost of living',
+        interest: 11, posts: 12
+      },
+      {
+        slug: 'budapest', name: 'Budapest', country: 'Hungary',
+        status: 'INVESTIGATING',
+        pitch: 'Re-emerging community with Chabad and yeshivish presence. EU access, low rent, growing English-speaking remote workforce.',
+        savings_text: '~55–65% lower cost of living',
+        interest: 6, posts: 9
+      },
+      {
+        slug: 'gibraltar', name: 'Gibraltar', country: 'Gibraltar',
+        status: 'PROPOSED',
+        pitch: 'Small, tight, English-speaking kehillah with old roots. Eruv, mikvaos, multiple shuls in walking distance. Cost-of-living question is open.',
+        savings_text: 'Savings unclear — needs data',
+        interest: 3, posts: 5
+      },
+      {
+        slug: 'casablanca', name: 'Casablanca', country: 'Morocco',
+        status: 'PROPOSED',
+        pitch: 'Historic Moroccan kehillah, full kashrus and mikvaos, French-speaking. Open questions on chinuch in English and on absorption for Ashkenazi families.',
+        savings_text: '~60% lower cost of living',
+        interest: 4, posts: 7
+      },
+      {
+        slug: 'tzfat', name: 'Tzfat', country: 'Israel',
+        status: 'DEBATED',
+        pitch: 'Old yishuv, deep mesorah, low rent for Israel. Wage disparity hits hardest — but remote US-salary income inverts the math entirely.',
+        savings_text: '~40–50% lower than Lakewood',
+        interest: 17, posts: 26
+      },
+      {
+        slug: 'arad', name: 'Arad', country: 'Israel',
+        status: 'INVESTIGATING',
+        pitch: 'Charedi growth town with new neighborhoods, multiple kollelim, real estate at a fraction of merkaz prices.',
+        savings_text: '~50–60% lower than Lakewood',
+        interest: 12, posts: 15
+      },
+      {
+        slug: 'johannesburg', name: 'Johannesburg', country: 'South Africa',
+        status: 'PROPOSED',
+        pitch: 'Established, English-speaking kehillah with shuls, mikvaos, schools, and a working eruv across Glenhazel. Currency and security trade-offs to weigh.',
+        savings_text: '~55–65% lower cost of living',
+        interest: 5, posts: 8
+      },
+      {
+        slug: 'antwerp', name: 'Antwerp', country: 'Belgium',
+        status: 'DEBATED',
+        pitch: 'Major frum hub with Yiddish-speaking yeshivos and full infrastructure. Cost-of-living premium vs other targets, but unrivaled chinuch density.',
+        savings_text: '~25–35% lower — premium destination',
+        interest: 7, posts: 14
+      }
+    ];
+
+    function statusColorClass(status) {
+      switch (status) {
+        case 'PROPOSED':       return 'text-muted';
+        case 'INVESTIGATING':  return 'text-inksoft';
+        case 'DEBATED':        return 'text-wine';
+        case 'PROMISING':      return 'text-[#3F6B3F]';
+        case 'NOT VIABLE':     return 'text-[#8A3A3A]';
+        default:               return 'text-muted';
+      }
+    }
+
+    function renderDestinationsGrid() {
+      const grid = document.getElementById('destinations-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      const tpl = document.getElementById('card-template');
+      SEED_DESTINATIONS.forEach(d => {
+        const node = tpl.content.cloneNode(true);
+        const a = node.querySelector('a.card');
+        a.href = '#/d/' + d.slug;
+        node.querySelector('.card-name').textContent = d.name;
+        node.querySelector('.card-country').textContent = d.country;
+        const statusEl = node.querySelector('.card-status');
+        statusEl.textContent = d.status;
+        statusEl.classList.add(statusColorClass(d.status));
+        node.querySelector('.card-pitch').textContent = d.pitch;
+        node.querySelector('.card-savings').textContent = d.savings_text;
+        node.querySelector('.card-interest').textContent = d.interest;
+        node.querySelector('.card-posts').textContent = d.posts;
+        grid.appendChild(node);
+      });
+      const proposeTpl = document.getElementById('card-propose-template');
+      grid.appendChild(proposeTpl.content.cloneNode(true));
+    }
+
+    document.addEventListener('DOMContentLoaded', renderDestinationsGrid);
   </script>
+
 </body>
 </html>
