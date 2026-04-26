@@ -210,7 +210,127 @@
       </div>
     </section>
 
+    <!-- Live Discussion -->
+    <section id="discussion" class="rule-top px-5 sm:px-8 bg-paperalt/40">
+      <div class="max-w-wide mx-auto py-20 sm:py-28">
+        <div class="flex items-end justify-between flex-wrap gap-4 mb-10">
+          <div>
+            <p class="text-xs uppercase tracking-[0.2em] text-wine mb-3">Live discussion</p>
+            <h2 class="font-serif-display text-4xl sm:text-5xl text-ink leading-tight">
+              Last 5 posts.
+            </h2>
+            <p class="text-inksoft mt-3 max-w-measure leading-relaxed">
+              Across all destinations. Read freely. To post, pick a one-time anonymous
+              handle &mdash; no email, no password.
+            </p>
+          </div>
+          <a href="#involved" class="text-sm text-wine hover:underline underline-offset-4">
+            Post anonymously &rarr;
+          </a>
+        </div>
+
+        <ul id="discussion-list" class="divide-y divide-rule border-t border-b border-rule">
+          <!-- posts rendered by JS -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- Get Involved -->
+    <section id="involved" class="rule-top px-5 sm:px-8">
+      <div class="max-w-wide mx-auto py-20 sm:py-28">
+        <p class="text-xs uppercase tracking-[0.2em] text-wine mb-3">Get involved</p>
+        <h2 class="font-serif-display text-4xl sm:text-5xl text-ink leading-tight">
+          Three ways in. One click after that.
+        </h2>
+
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <div class="border border-rule p-7 bg-paper">
+            <span class="pill text-inksoft">Post</span>
+            <h3 class="font-serif-display text-2xl text-ink mt-4 leading-tight">
+              Post anonymously
+            </h3>
+            <p class="text-inksoft text-sm mt-3 leading-relaxed">
+              Pick a handle once. After that, it&rsquo;s one click to share a critique,
+              a question, a piece of data, or a shayla.
+            </p>
+            <button id="cta-post"
+              class="mt-6 inline-flex items-center gap-2 text-sm text-wine hover:underline underline-offset-4">
+              Set my handle &rarr;
+            </button>
+          </div>
+
+          <div class="border border-rule p-7 bg-paper">
+            <span class="pill text-wine">Sign up</span>
+            <h3 class="font-serif-display text-2xl text-ink mt-4 leading-tight">
+              I&rsquo;d consider going
+            </h3>
+            <p class="text-inksoft text-sm mt-3 leading-relaxed">
+              One short form: which destination(s), what stage of life, anonymous handle,
+              and (optional) what would have to be true for you to actually go.
+            </p>
+            <button id="cta-interest"
+              class="mt-6 inline-flex items-center gap-2 text-sm text-wine hover:underline underline-offset-4">
+              Add my interest &rarr;
+            </button>
+          </div>
+
+          <div class="border border-rule p-7 bg-paper">
+            <span class="pill text-[#3F6B3F]">Ground</span>
+            <h3 class="font-serif-display text-2xl text-ink mt-4 leading-tight">
+              I&rsquo;m on the ground there
+            </h3>
+            <p class="text-inksoft text-sm mt-3 leading-relaxed">
+              Locals can request a <em>From the Ground</em> badge for a destination.
+              Verified by an askan once we&rsquo;re running.
+            </p>
+            <button id="cta-ground"
+              class="mt-6 inline-flex items-center gap-2 text-sm text-wine hover:underline underline-offset-4">
+              Request a Ground badge &rarr;
+            </button>
+          </div>
+        </div>
+
+        <p class="text-xs text-muted mt-10 max-w-measure leading-relaxed">
+          Reading is fully open and requires no handle. Posting only stores a handle
+          you choose, in your browser&rsquo;s localStorage. No email, no password,
+          no account.
+        </p>
+      </div>
+    </section>
+
   </main>
+
+  <!-- Footer -->
+  <footer class="rule-top px-5 sm:px-8 bg-paperalt/40">
+    <div class="max-w-wide mx-auto py-10 text-sm text-muted leading-relaxed">
+      <p class="font-serif-display italic text-base text-inksoft">
+        Built by the kehillah, for the kehillah.
+      </p>
+      <p class="mt-3 max-w-measure">
+        Not affiliated with any organization. Not financial or halachic advice.
+        Speak to your Rav.
+      </p>
+      <p class="mt-3 text-xs">
+        &copy; <span id="year"></span> The Pioneer Project &middot; Anonymous &middot; Open
+      </p>
+    </div>
+  </footer>
+
+  <template id="discussion-item-template">
+    <li class="py-5 first:pt-7 last:pb-7">
+      <a class="block group no-underline">
+        <div class="flex items-center gap-3 text-xs">
+          <span class="post-type pill"></span>
+          <span class="post-dest text-inksoft uppercase tracking-[0.14em]"></span>
+          <span class="post-time text-muted ml-auto"></span>
+        </div>
+        <h4 class="post-title font-serif-display text-xl text-ink mt-2 leading-snug group-hover:text-wine"></h4>
+        <p class="post-excerpt text-inksoft text-sm mt-2 leading-relaxed"></p>
+        <p class="post-meta text-xs text-muted mt-3"></p>
+      </a>
+    </li>
+  </template>
 
   <template id="card-template">
     <a class="card group block bg-paper border border-rule p-6 hover:border-ink transition-colors no-underline">
@@ -332,6 +452,97 @@
       }
     }
 
+    // -----------------------------------------------------------
+    // Hardcoded seed posts (will move to seed.js / Supabase)
+    // -----------------------------------------------------------
+    const SEED_POSTS = [
+      {
+        type: 'DATA', dest_slug: 'mexico-city',
+        title: 'Tecamachalco rent comps, March 2026',
+        excerpt: 'Pulled 14 listings from local frum WhatsApp groups. 3-bedroom apartments within walking distance to two shuls running $900–$1,300/mo. Comparable Lakewood rentals are $2,400–$3,200.',
+        handle: 'cheshbon-yashar', self_tag: 'COUPLE-CONSIDERING', on_ground: false,
+        minutes_ago: 47
+      },
+      {
+        type: 'SHAYLA', dest_slug: 'tzfat',
+        title: 'Mesivta-age boys: realistic chinuch options for an English-speaking family?',
+        excerpt: 'My oldest is 12. We\'re seriously weighing Tzfat for the next 4 years. The cheder situation is clear, but mesivta is where I\'m unsure. Asked our Rav b\'kitzur, but want to hear from people on the ground.',
+        handle: 'baal-cheshbon', self_tag: 'PARENT', on_ground: false,
+        minutes_ago: 132
+      },
+      {
+        type: 'STORY', dest_slug: 'panama-city',
+        title: 'Two years in Punta Pacifica — what we wish we had known.',
+        excerpt: 'Wife works remote for a US firm, I\'m in the Sephardi kollel three sedarim. Net savings rate is around 38% of household income. The real surprise was how much the kehillah folded us in.',
+        handle: 'yungerman-22', self_tag: 'KOLLEL-COUPLE', on_ground: true,
+        minutes_ago: 240
+      },
+      {
+        type: 'CRITIQUE', dest_slug: 'antwerp',
+        title: 'Antwerp doesn\'t belong on the savings list.',
+        excerpt: 'Love the kehillah, but on the cost-of-living question alone the gap to Lakewood is small once you factor in schooling and transit. Belongs as a chinuch destination, not a savings destination.',
+        handle: 'mareh-makom', self_tag: 'OBSERVER', on_ground: false,
+        minutes_ago: 510
+      },
+      {
+        type: 'PROPOSAL', dest_slug: 'arad',
+        title: 'Garin proposal: 8 chassanim/kallahs targeting Elul 2026',
+        excerpt: 'Six couples have already had vaad meetings with a rosh kollel willing to absorb the group. Looking for two more. Posting here in case anyone is iyun-ing this.',
+        handle: 'rosh-garin', self_tag: 'ASKAN', on_ground: false,
+        minutes_ago: 720
+      }
+    ];
+
+    function timeAgo(minutes) {
+      if (minutes < 60) return minutes + ' min ago';
+      const hours = Math.floor(minutes / 60);
+      if (hours < 24) return hours + ' hr ago';
+      const days = Math.floor(hours / 24);
+      return days + ' day' + (days === 1 ? '' : 's') + ' ago';
+    }
+
+    function destNameBySlug(slug) {
+      const d = SEED_DESTINATIONS.find(x => x.slug === slug);
+      return d ? d.name : 'General';
+    }
+
+    function renderDiscussionList() {
+      const list = document.getElementById('discussion-list');
+      if (!list) return;
+      list.innerHTML = '';
+      const tpl = document.getElementById('discussion-item-template');
+      SEED_POSTS.forEach(p => {
+        const node = tpl.content.cloneNode(true);
+        const a = node.querySelector('a');
+        a.href = '#/d/' + p.dest_slug;
+        const typeEl = node.querySelector('.post-type');
+        typeEl.textContent = p.type;
+        typeEl.classList.add(typeColorClass(p.type));
+        node.querySelector('.post-dest').textContent = destNameBySlug(p.dest_slug);
+        node.querySelector('.post-time').textContent = timeAgo(p.minutes_ago);
+        node.querySelector('.post-title').textContent = p.title;
+        node.querySelector('.post-excerpt').textContent = p.excerpt;
+        const meta = [];
+        meta.push('@' + p.handle);
+        if (p.self_tag) meta.push(p.self_tag);
+        if (p.on_ground) meta.push('From the Ground');
+        node.querySelector('.post-meta').textContent = meta.join(' · ');
+        list.appendChild(node);
+      });
+    }
+
+    function typeColorClass(type) {
+      switch (type) {
+        case 'PROPOSAL': return 'text-inksoft';
+        case 'CRITIQUE': return 'text-wine';
+        case 'QUESTION': return 'text-muted';
+        case 'STORY':    return 'text-[#3F6B3F]';
+        case 'DATA':     return 'text-ink';
+        case 'SHAYLA':   return 'text-[#8A3A3A]';
+        default:         return 'text-muted';
+      }
+    }
+
     function renderDestinationsGrid() {
       const grid = document.getElementById('destinations-grid');
       if (!grid) return;
@@ -356,7 +567,29 @@
       grid.appendChild(proposeTpl.content.cloneNode(true));
     }
 
-    document.addEventListener('DOMContentLoaded', renderDestinationsGrid);
+    function setYear() {
+      const y = document.getElementById('year');
+      if (y) y.textContent = new Date().getFullYear();
+    }
+
+    function bindCtaStubs() {
+      ['cta-post', 'cta-interest', 'cta-ground'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+          // Real flows wired up in a later step. For now: a noticeable but
+          // non-blocking nudge so the CTA isn't a dead button.
+          alert('Posting flow goes here (handle picker + form). Wired up next.');
+        });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderDestinationsGrid();
+      renderDiscussionList();
+      setYear();
+      bindCtaStubs();
+    });
   </script>
 
 </body>
