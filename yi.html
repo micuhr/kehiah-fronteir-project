@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="yi" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>די פיאניר פראיעקט — לאמיר עס צוזאמען ארויסטרעפן</title>
+  <meta name="description"
+    content="אן אנאנימער עפנטלעכער לאבאראטאריע פאר די קהילה: וואו קענען יונגע פארפעלקער טאן זייערע כולל יארן מיט באשטייענדע קהילות און 50–65% ביליגערע הוצאות." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;600;700&family=Heebo:wght@400;500;600;700&family=Noto+Sans+Hebrew:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper:    '#FAF8F3',
+            paperalt: '#F2EEE4',
+            ink:      '#1A2B47',
+            inksoft:  '#384C6B',
+            wine:     '#7A2E2E',
+            winesoft: '#9A4848',
+            rule:     '#D9D2C2',
+            muted:    '#6B6558'
+          },
+          fontFamily: {
+            heb:     ['"Frank Ruhl Libre"', '"David Libre"', '"Times New Roman"', 'serif'],
+            hebbody: ['Heebo', '"Noto Sans Hebrew"', 'system-ui', 'sans-serif'],
+            ltn:     ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          maxWidth: { measure: '38rem', wide: '64rem' }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body { background: #FAF8F3; color: #1A2B47; }
+    body {
+      font-family: 'Heebo', 'Noto Sans Hebrew', system-ui, sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+    .font-heb-display {
+      font-family: 'Frank Ruhl Libre', 'David Libre', 'Times New Roman', serif;
+    }
+    .font-ltn { font-family: Inter, system-ui, -apple-system, sans-serif; }
+
+    .rule-top { border-top: 1px solid #D9D2C2; }
+    .rule-bot { border-bottom: 1px solid #D9D2C2; }
+
+    .pill {
+      display: inline-block; font-size: 0.75rem; letter-spacing: 0.04em;
+      padding: 0.15rem 0.55rem; border: 1px solid currentColor;
+      border-radius: 2px; font-weight: 600;
+    }
+    .pill-ltn {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 0.15rem 0.5rem; border: 1px solid currentColor;
+      border-radius: 2px; font-weight: 600; font-family: Inter, sans-serif;
+    }
+
+    .hero-rule { width: 3.5rem; height: 1px; background: #7A2E2E; display: block; }
+
+    /* RTL-friendly flips: arrows render correctly */
+    .arrow-back::before { content: '←'; margin-inline-end: 0.4em; }
+    .arrow-fwd::after   { content: '←'; margin-inline-start: 0.4em; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Top bar -->
+  <header class="rule-bot">
+    <div class="max-w-wide mx-auto px-5 sm:px-8 py-4 flex items-center justify-between">
+      <a href="#/" class="flex items-baseline gap-3 no-underline">
+        <span class="font-heb-display text-xl sm:text-2xl text-ink">די פיאניר פראיעקט</span>
+        <span class="hidden sm:inline text-xs text-muted">א קהילה לאבאראטאריע</span>
+      </a>
+      <nav class="text-sm text-inksoft flex items-center gap-5">
+        <!-- nav links: filled in later steps -->
+      </nav>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <!-- ============================================================
+         HERO  (filled in Step Y2)
+         ============================================================ -->
+    <section id="hero" class="px-5 sm:px-8">
+      <div class="max-w-wide mx-auto pt-16 sm:pt-24 pb-16 sm:pb-24">
+        <!-- hero content -->
+      </div>
+    </section>
+
+    <!-- ============================================================
+         THE CASE  (filled in Step Y3)
+         ============================================================ -->
+    <section id="case" class="rule-top px-5 sm:px-8 bg-paperalt/40">
+      <div class="max-w-wide mx-auto py-20 sm:py-28">
+        <!-- the case content -->
+      </div>
+    </section>
+
+    <!-- ============================================================
+         DESTINATIONS  (filled in Step Y4)
+         ============================================================ -->
+    <section id="destinations" class="rule-top px-5 sm:px-8">
+      <div class="max-w-wide mx-auto py-20 sm:py-28">
+        <!-- destinations grid -->
+      </div>
+    </section>
+
+    <!-- ============================================================
+         LIVE DISCUSSION  (filled in Step Y5)
+         ============================================================ -->
+    <section id="discussion" class="rule-top px-5 sm:px-8 bg-paperalt/40">
+      <div class="max-w-wide mx-auto py-20 sm:py-28">
+        <!-- discussion preview -->
+      </div>
+    </section>
+
+    <!-- ============================================================
+         GET INVOLVED  (filled in Step Y5)
+         ============================================================ -->
+    <section id="involved" class="rule-top px-5 sm:px-8">
+      <div class="max-w-wide mx-auto py-20 sm:py-28">
+        <!-- get involved content -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer  (filled in Step Y5) -->
+  <footer class="rule-top px-5 sm:px-8 bg-paperalt/40">
+    <div class="max-w-wide mx-auto py-10 text-sm text-muted leading-relaxed">
+      <!-- footer content -->
+    </div>
+  </footer>
+
+</body>
+</html>
