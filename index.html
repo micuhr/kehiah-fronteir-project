@@ -75,6 +75,11 @@
 
   <main id="app">
 
+    <!-- ============================================================
+         LANDING VIEW
+         ============================================================ -->
+    <div data-view="landing">
+
     <!-- Hero -->
     <section class="px-5 sm:px-8">
       <div class="max-w-wide mx-auto pt-16 sm:pt-24 pb-16 sm:pb-24">
@@ -299,6 +304,134 @@
       </div>
     </section>
 
+    </div><!-- /landing view -->
+
+    <!-- ============================================================
+         DESTINATION VIEW
+         ============================================================ -->
+    <div data-view="destination" class="hidden">
+
+      <!-- Crumb -->
+      <section class="px-5 sm:px-8">
+        <div class="max-w-wide mx-auto pt-8 text-sm">
+          <a href="#/" class="text-muted hover:text-wine">&larr; All destinations</a>
+        </div>
+      </section>
+
+      <!-- Header -->
+      <section class="px-5 sm:px-8">
+        <div class="max-w-wide mx-auto pt-8 pb-10">
+          <p id="dv-country" class="text-xs uppercase tracking-[0.2em] text-wine mb-3"></p>
+          <div class="flex items-end flex-wrap gap-x-6 gap-y-3">
+            <h1 id="dv-name" class="font-serif-display text-5xl sm:text-6xl text-ink leading-[1.05]"></h1>
+            <span id="dv-status" class="pill"></span>
+          </div>
+          <p id="dv-pitch" class="mt-5 text-inksoft max-w-3xl leading-relaxed"></p>
+
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-rule pt-6">
+            <div>
+              <p class="text-xs uppercase tracking-[0.16em] text-muted">Couples interested</p>
+              <p id="dv-interest" class="font-serif-display text-3xl text-ink mt-1"></p>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-[0.16em] text-muted">Feasibility score</p>
+              <p id="dv-feasibility" class="font-serif-display text-3xl text-ink mt-1"></p>
+              <p id="dv-feasibility-note" class="text-xs text-muted mt-1"></p>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-[0.16em] text-muted">Estimated savings</p>
+              <p id="dv-savings" class="font-serif-display text-2xl text-wine mt-1 italic leading-tight"></p>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <button id="dv-interest-btn"
+              class="bg-ink text-paper px-5 py-2.5 text-sm hover:bg-wine transition-colors">
+              I&rsquo;d consider this destination
+            </button>
+            <button id="dv-post-btn"
+              class="border border-rule px-5 py-2.5 text-sm text-inksoft hover:border-ink">
+              Post in this thread
+            </button>
+            <button id="dv-ground-btn"
+              class="border border-rule px-5 py-2.5 text-sm text-inksoft hover:border-ink">
+              Request &ldquo;From the Ground&rdquo; badge
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Body: fields (left) + discussion (right) -->
+      <section class="rule-top px-5 sm:px-8">
+        <div class="max-w-wide mx-auto py-12 grid grid-cols-1 lg:grid-cols-5 gap-12">
+
+          <!-- LEFT: structured fields -->
+          <div class="lg:col-span-3">
+            <div class="flex items-baseline justify-between mb-6">
+              <h2 class="font-serif-display text-3xl text-ink">Dossier</h2>
+              <span class="text-xs text-muted">Editable by anyone &middot; edit history kept</span>
+            </div>
+            <dl id="dv-fields" class="divide-y divide-rule border-t border-b border-rule">
+              <!-- field rows rendered by JS -->
+            </dl>
+
+            <p class="text-xs text-muted mt-5 leading-relaxed max-w-measure">
+              Empty or thin entries below mean the kehillah hasn&rsquo;t weighed in yet.
+              If you know this city, please fill in what you know &mdash; even rough notes
+              advance the cheshbon.
+            </p>
+          </div>
+
+          <!-- RIGHT: threaded discussion -->
+          <div class="lg:col-span-2">
+            <div class="flex items-baseline justify-between mb-6">
+              <h2 class="font-serif-display text-3xl text-ink">Discussion</h2>
+              <span id="dv-post-count" class="text-xs text-muted"></span>
+            </div>
+
+            <div class="flex flex-wrap gap-2 mb-6 text-xs">
+              <button data-filter="ALL"      class="dv-filter pill text-ink border-ink">All</button>
+              <button data-filter="PROPOSAL" class="dv-filter pill text-inksoft">Proposal</button>
+              <button data-filter="CRITIQUE" class="dv-filter pill text-wine">Critique</button>
+              <button data-filter="QUESTION" class="dv-filter pill text-muted">Question</button>
+              <button data-filter="STORY"    class="dv-filter pill text-[#3F6B3F]">Story</button>
+              <button data-filter="DATA"     class="dv-filter pill text-ink">Data</button>
+              <button data-filter="SHAYLA"   class="dv-filter pill text-[#8A3A3A]">Shayla</button>
+            </div>
+
+            <ul id="dv-threads" class="space-y-5">
+              <!-- threaded posts rendered by JS -->
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Infrastructure directory -->
+      <section class="rule-top px-5 sm:px-8 bg-paperalt/40">
+        <div class="max-w-wide mx-auto py-16">
+          <div class="flex items-end justify-between flex-wrap gap-3 mb-8">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-wine mb-3">Kosher infrastructure</p>
+              <h2 class="font-serif-display text-4xl text-ink leading-tight">What&rsquo;s on the ground.</h2>
+              <p class="text-inksoft mt-3 max-w-measure leading-relaxed">
+                Community-edited directory. Anyone with a handle can add or correct an entry.
+                The 1&ndash;5 infrastructure rating above is computed from what&rsquo;s here.
+              </p>
+            </div>
+            <button id="dv-infra-add"
+              class="border border-rule px-4 py-2 text-sm text-inksoft hover:border-ink">
+              + Add an entry
+            </button>
+          </div>
+
+          <div id="dv-infra" class="space-y-3">
+            <!-- collapsed category sections rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /destination view -->
+
   </main>
 
   <!-- Footer -->
@@ -453,6 +586,184 @@
     }
 
     // -----------------------------------------------------------
+    // Field definitions for the destination dossier (left column)
+    // -----------------------------------------------------------
+    const FIELD_DEFS = [
+      { key: 'cost_vs_lakewood',    label: 'Cost of living vs Lakewood' },
+      { key: 'savings_estimate',    label: 'Estimated savings (US salary, local spend)' },
+      { key: 'kosher_rating',       label: 'Kosher infrastructure (1–5)' },
+      { key: 'kollelim',            label: 'Existing kollelim' },
+      { key: 'remote_work',         label: 'Remote-work conditions (wifi, time zone, banking)' },
+      { key: 'shul_mikvah_eruv',    label: 'Shul / mikvah / eruv' },
+      { key: 'chinuch_early',       label: 'Chinuch — early years' },
+      { key: 'chinuch_school',      label: 'Chinuch — school age' },
+      { key: 'visa',                label: 'Visa path' },
+      { key: 'return_path',         label: 'Return path' },
+      { key: 'us_tax',              label: 'US tax notes' },
+      { key: 'language',            label: 'Language' },
+      { key: 'safety',              label: 'Safety' },
+      { key: 'antisemitism',        label: 'Antisemitism risk' }
+    ];
+
+    // -----------------------------------------------------------
+    // Per-destination structured fields (rough seed)
+    // -----------------------------------------------------------
+    const SEED_FIELDS = {
+      'mexico-city': {
+        cost_vs_lakewood: '~55% lower (rent, food, household help)',
+        savings_estimate: '$2,400–$3,200/mo on a $90k US remote salary',
+        kosher_rating: '5 — full mehadrin chain in Polanco/Tecama',
+        kollelim: 'Multiple — Magen David, Maguen Avraham, others',
+        remote_work: 'Reliable fiber. CST/CDT. USD bank accounts available.',
+        shul_mikvah_eruv: 'Many shuls walking distance, multiple mikvaos, eruv in Tecama',
+        chinuch_early: 'Several frum gans — Spanish/Hebrew primary',
+        chinuch_school: 'Boys: Yavne / Maguen David. Girls: Bet Hayeladim. English a real question.',
+        visa: 'Temporary residency well-trodden. Path to permanent.',
+        return_path: 'Couples have returned to US/EY without trouble.',
+        us_tax: 'FEIE / FTC available. Most couples keep filing US.',
+        language: 'Spanish daily; Hebrew/English in kehillah.',
+        safety: 'Polanco/Tecama very safe. Drive carefully.',
+        antisemitism: 'Low day-to-day. Community keeps a low profile.'
+      },
+      'buenos-aires': {
+        cost_vs_lakewood: '~60% lower in USD terms; volatile in pesos',
+        savings_estimate: '$2,000–$3,000/mo on a $90k US remote salary',
+        kosher_rating: '5 — many hashgachot, full chain',
+        kollelim: 'Many. Belgrano, Once, Villa Crespo.',
+        remote_work: 'Fiber decent. ART/UTC-3. USD banking via informal channels — researching.',
+        shul_mikvah_eruv: 'Dozens of shuls; multiple mikvaos; eruv in Belgrano.',
+        chinuch_early: 'Strong frum gan options.',
+        chinuch_school: 'Full ladder, Spanish-primary. English limited.',
+        visa: 'Tourist + extension common. Residency for those staying.',
+        return_path: 'Common pattern: 2–4 years then aliyah or US return.',
+        us_tax: 'FEIE; watch peso conversion timing.',
+        language: 'Spanish; Hebrew/Yiddish in kehillah.',
+        safety: 'Generally safe in frum neighborhoods. Mind valuables in transit.',
+        antisemitism: 'Some history. Day-to-day low for shul-going families.'
+      },
+      'panama-city': {
+        cost_vs_lakewood: '~45–55% lower',
+        savings_estimate: '$2,000–$2,800/mo on a $90k US salary',
+        kosher_rating: '4 — strong Sephardi chain; Ashkenaz options narrower',
+        kollelim: 'Sephardi kollel central; smaller Ashkenaz options.',
+        remote_work: 'Excellent fiber. EST. USD economy. Stripe/PayPal seamless.',
+        shul_mikvah_eruv: 'Multiple shuls walking distance, mikvaos, eruv.',
+        chinuch_early: 'Frum gan within Albert Einstein school complex.',
+        chinuch_school: 'Albert Einstein. Spanish-primary. Mesivta-age — open question.',
+        visa: 'Friendly Nations visa straightforward for many.',
+        return_path: 'Easy logistical reset to US/EY.',
+        us_tax: 'FEIE clean — no peso volatility issue.',
+        language: 'Spanish; English widely understood.',
+        safety: 'Punta Pacifica / Punta Paitilla very safe.',
+        antisemitism: 'Very low.'
+      },
+      'tzfat': {
+        cost_vs_lakewood: '~45% lower; varies by neighborhood',
+        savings_estimate: '$1,800–$2,600/mo on a $90k US salary',
+        kosher_rating: '5 — fully integrated yishuv',
+        kollelim: 'Many. Old yishuv + breslov + chabad + more.',
+        remote_work: 'Fiber improving. UTC+2/+3. Israeli banks straightforward.',
+        shul_mikvah_eruv: 'Beyond plentiful. Eruv well-maintained.',
+        chinuch_early: 'Many ganim across hashkafot.',
+        chinuch_school: 'Strong cheder/Beis Yaakov. Mesivta — see ongoing thread.',
+        visa: 'Aliyah or A-visa for kollel.',
+        return_path: 'Family in US? Manageable. Many stay.',
+        us_tax: 'FEIE + Israeli tax treaty considerations.',
+        language: 'Hebrew; English very widespread.',
+        safety: 'Very safe; northern security situation worth tracking.',
+        antisemitism: 'N/A.'
+      }
+      // Other destinations intentionally start as "community input needed"
+    };
+
+    // -----------------------------------------------------------
+    // Per-destination feasibility score & extra metadata
+    // -----------------------------------------------------------
+    const DEST_META = {
+      'mexico-city':   { feasibility: '8.2 / 10', feasibility_note: 'Strong infra + savings; chinuch in English open' },
+      'buenos-aires':  { feasibility: '7.4 / 10', feasibility_note: 'Currency volatility is the main caveat' },
+      'panama-city':   { feasibility: '8.5 / 10', feasibility_note: 'USD + remote-work fit very high' },
+      'budapest':      { feasibility: '6.0 / 10', feasibility_note: 'Re-emerging community — needs more data' },
+      'gibraltar':     { feasibility: '5.5 / 10', feasibility_note: 'Strong kehillah; cost question open' },
+      'casablanca':    { feasibility: '5.8 / 10', feasibility_note: 'Historic kehillah; absorption open' },
+      'tzfat':         { feasibility: '7.6 / 10', feasibility_note: 'Mesivta-age chinuch is the sticking point' },
+      'arad':          { feasibility: '7.2 / 10', feasibility_note: 'Active garin in motion' },
+      'johannesburg':  { feasibility: '6.8 / 10', feasibility_note: 'English + infra strong; safety to weigh' },
+      'antwerp':       { feasibility: '6.3 / 10', feasibility_note: 'Premium destination; chinuch-driven case' }
+    };
+
+    // -----------------------------------------------------------
+    // Per-destination infrastructure entries (seed)
+    // -----------------------------------------------------------
+    const SEED_INFRASTRUCTURE = {
+      'mexico-city': [
+        { category: 'shul', name: 'Maguen David — Tecamachalco', neighborhood: 'Tecamachalco', details: 'Sephardi · large · daily minyanim', verified: true },
+        { category: 'shul', name: 'Bet Yaakov — Polanco', neighborhood: 'Polanco', details: 'Ashkenaz · daily minyanim', verified: true },
+        { category: 'shul', name: 'Beis Medrash Magen Avraham', neighborhood: 'Tecamachalco', details: 'Yeshivish · multiple minyanim', verified: false },
+        { category: 'kashrus', name: 'Kashrut Maguen David', neighborhood: '—', details: 'Primary Sephardi hashgacha', verified: true },
+        { category: 'kashrus', name: 'KMK', neighborhood: '—', details: 'Ashkenaz hashgacha', verified: true },
+        { category: 'mikvah', name: 'Mikveh Tecamachalco (women)', neighborhood: 'Tecamachalco', details: 'By appointment', verified: true },
+        { category: 'mikvah', name: 'Mikveh Polanco (men)', neighborhood: 'Polanco', details: 'Daily', verified: false },
+        { category: 'food', name: 'Pizzeria Marvin', neighborhood: 'Tecamachalco', details: 'Pizza/dairy · KMD', verified: true },
+        { category: 'food', name: 'Carniceria Mehadrin', neighborhood: 'Tecamachalco', details: 'Butcher · KMD mehadrin', verified: false },
+        { category: 'chinuch', name: 'Yavne (boys)', neighborhood: 'Tecamachalco', details: 'Cheder/mesivta · Spanish primary', verified: true },
+        { category: 'chinuch', name: 'Bet Hayeladim (girls)', neighborhood: 'Tecamachalco', details: 'Beis Yaakov-style', verified: true },
+        { category: 'eruv', name: 'Tecamachalco Eruv', neighborhood: 'Tecamachalco', details: 'Maintained weekly · check before Shabbos', verified: true },
+        { category: 'kollel', name: 'Kollel Magen David', neighborhood: 'Tecamachalco', details: '~30 yungerleit · Sephardi', verified: true }
+      ],
+      'panama-city': [
+        { category: 'shul', name: 'Shevet Achim', neighborhood: 'Punta Paitilla', details: 'Sephardi · main shul · daily', verified: true },
+        { category: 'shul', name: 'Beit El', neighborhood: 'Punta Pacifica', details: 'Sephardi · daily minyanim', verified: true },
+        { category: 'kashrus', name: 'Kosher Panama', neighborhood: '—', details: 'Primary local hashgacha', verified: true },
+        { category: 'mikvah', name: 'Mikveh Punta Paitilla', neighborhood: 'Punta Paitilla', details: 'Women', verified: true },
+        { category: 'food', name: 'Pita Plus', neighborhood: 'Punta Pacifica', details: 'Meat · Kosher Panama', verified: false },
+        { category: 'chinuch', name: 'Albert Einstein School', neighborhood: 'San Francisco', details: 'Frum track · Spanish/English', verified: true },
+        { category: 'eruv', name: 'Punta Paitilla Eruv', neighborhood: 'Punta Paitilla', details: 'Maintained · check Friday update', verified: true },
+        { category: 'kollel', name: 'Kollel Shevet Achim', neighborhood: 'Punta Paitilla', details: 'Sephardi · ~15 yungerleit', verified: true }
+      ],
+      'tzfat': [
+        { category: 'shul', name: 'Beirav', neighborhood: 'Old City', details: 'Many minyanim · open hashkafah', verified: true },
+        { category: 'shul', name: 'Chabad Tzfat', neighborhood: 'Old City', details: 'Daily minyanim', verified: true },
+        { category: 'mikvah', name: 'Ari Mikveh', neighborhood: 'Old City', details: 'Men · historic', verified: true },
+        { category: 'kollel', name: 'Kollel Ohr Yisrael', neighborhood: 'Old City', details: 'Yeshivish', verified: false },
+        { category: 'kollel', name: 'Kollel Breslov', neighborhood: 'Mt. Canaan', details: 'Breslov', verified: true },
+        { category: 'chinuch', name: 'Cheder HaRav Yisrael', neighborhood: 'Mt. Canaan', details: 'Boys cheder', verified: true }
+      ]
+      // Other destinations intentionally empty — community input needed
+    };
+
+    // -----------------------------------------------------------
+    // Per-destination thread (seed) — keyed by slug
+    // -----------------------------------------------------------
+    const SEED_THREADS = {
+      'mexico-city': [
+        { type: 'DATA', title: 'Tecamachalco rent comps, March 2026', body: 'Pulled 14 listings. 3-bedroom near two shuls running $900–$1,300/mo. Lakewood comps $2,400–$3,200.', handle: 'cheshbon-yashar', self_tag: 'COUPLE-CONSIDERING', on_ground: false, up: 22, down: 1, replies: [
+          { type: 'CRITIQUE', body: 'Worth noting that household help and groceries actually shrink the gap further once you live there a year.', handle: 'yungerman-22', self_tag: 'KOLLEL-COUPLE', on_ground: true, up: 8, down: 0 }
+        ]},
+        { type: 'SHAYLA', title: 'Hashgacha standards on imported meat?', body: 'Coming from a kehillah that holds Chabad/CRC. Trying to understand which Mexico City hashgachot translate.', handle: 'baal-cheshbon', self_tag: 'PARENT', on_ground: false, up: 9, down: 0, replies: [] },
+        { type: 'STORY', title: 'Year one: surprises good and bad', body: 'Wife\'s remote job kept its full US salary. Tuition shock was real. Kehillah absorption was the big upside.', handle: 'yungerman-22', self_tag: 'KOLLEL-COUPLE', on_ground: true, up: 31, down: 0, replies: [] },
+        { type: 'PROPOSAL', title: 'Garin: 5 couples, target Elul 2026', body: 'Talking to a rosh kollel willing to absorb. Two more couples needed. DM via thread reply.', handle: 'rosh-garin', self_tag: 'ASKAN', on_ground: false, up: 14, down: 1, replies: [] }
+      ],
+      'tzfat': [
+        { type: 'SHAYLA', title: 'Mesivta-age boys: realistic options for English-speaking family?', body: 'Oldest is 12. Cheder situation clear; mesivta is where I\'m unsure.', handle: 'baal-cheshbon', self_tag: 'PARENT', on_ground: false, up: 17, down: 0, replies: [
+          { type: 'CRITIQUE', body: 'Honestly, the answer is "depends which kehillah within Tzfat." Old City vs. Mt. Canaan are different worlds.', handle: 'tzfat-tatty', self_tag: 'LOCAL', on_ground: true, up: 12, down: 0 }
+        ]},
+        { type: 'DATA', title: 'Rent in Mt. Canaan vs. Lakewood (Q1 2026)', body: 'Average 4-room: ~5,200 NIS/mo (~$1,400). Lakewood comparable: $2,800–$3,500.', handle: 'cheshbon-yashar', self_tag: 'COUPLE-CONSIDERING', on_ground: false, up: 19, down: 0, replies: [] },
+        { type: 'QUESTION', title: 'Is the Old City a serious option for a young couple?', body: 'Or is everyone really in Mt. Canaan now?', handle: 'questions-only', self_tag: 'OBSERVER', on_ground: false, up: 5, down: 0, replies: [] }
+      ],
+      'panama-city': [
+        { type: 'STORY', title: 'Two years in Punta Pacifica — what we wish we had known', body: 'Wife works remote, I\'m in Sephardi kollel three sedarim. Net savings rate ~38% of household income. Kehillah folded us in.', handle: 'yungerman-22', self_tag: 'KOLLEL-COUPLE', on_ground: true, up: 28, down: 0, replies: [] },
+        { type: 'QUESTION', title: 'Ashkenazim absorbing into a Sephardi kehillah — practical?', body: 'How does this work day-to-day for a yeshivish family?', handle: 'mareh-makom', self_tag: 'OBSERVER', on_ground: false, up: 7, down: 0, replies: [] }
+      ],
+      'arad': [
+        { type: 'PROPOSAL', title: 'Garin proposal: 8 chassanim/kallahs targeting Elul 2026', body: 'Six couples already had vaad meetings with a willing rosh kollel.', handle: 'rosh-garin', self_tag: 'ASKAN', on_ground: false, up: 23, down: 1, replies: [] }
+      ],
+      'antwerp': [
+        { type: 'CRITIQUE', title: 'Antwerp doesn\'t belong on the savings list', body: 'Cost-of-living gap to Lakewood is small once you factor in schooling and transit. Belongs as a chinuch destination.', handle: 'mareh-makom', self_tag: 'OBSERVER', on_ground: false, up: 11, down: 4, replies: [] }
+      ]
+    };
+
+    // -----------------------------------------------------------
     // Hardcoded seed posts (will move to seed.js / Supabase)
     // -----------------------------------------------------------
     const SEED_POSTS = [
@@ -567,6 +878,284 @@
       grid.appendChild(proposeTpl.content.cloneNode(true));
     }
 
+    // -----------------------------------------------------------
+    // Destination view rendering
+    // -----------------------------------------------------------
+    function findDestination(slug) {
+      return SEED_DESTINATIONS.find(d => d.slug === slug);
+    }
+
+    function renderDestinationView(slug) {
+      const d = findDestination(slug);
+      if (!d) {
+        // Unknown slug → fall back to landing
+        showView('landing');
+        return;
+      }
+      document.getElementById('dv-name').textContent = d.name;
+      document.getElementById('dv-country').textContent = d.country;
+      const statusEl = document.getElementById('dv-status');
+      statusEl.textContent = d.status;
+      statusEl.className = 'pill ' + statusColorClass(d.status);
+      document.getElementById('dv-pitch').textContent = d.pitch;
+      document.getElementById('dv-interest').textContent = d.interest;
+      document.getElementById('dv-savings').textContent = d.savings_text;
+
+      const meta = DEST_META[slug] || { feasibility: '—', feasibility_note: 'Not enough community input yet' };
+      document.getElementById('dv-feasibility').textContent = meta.feasibility;
+      document.getElementById('dv-feasibility-note').textContent = meta.feasibility_note;
+
+      renderFields(slug);
+      renderThreads(slug);
+      renderInfra(slug);
+
+      document.title = d.name + ' — The Pioneer Project';
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function renderFields(slug) {
+      const dl = document.getElementById('dv-fields');
+      dl.innerHTML = '';
+      const fields = SEED_FIELDS[slug] || {};
+      FIELD_DEFS.forEach(def => {
+        const value = fields[def.key];
+        const row = document.createElement('div');
+        row.className = 'py-4 grid grid-cols-1 sm:grid-cols-3 gap-3';
+        const dt = document.createElement('dt');
+        dt.className = 'text-xs uppercase tracking-[0.14em] text-muted sm:pt-0.5';
+        dt.textContent = def.label;
+        const dd = document.createElement('dd');
+        dd.className = 'sm:col-span-2 flex items-start justify-between gap-4';
+        const vSpan = document.createElement('span');
+        if (value) {
+          vSpan.className = 'text-inksoft leading-relaxed';
+          vSpan.textContent = value;
+        } else {
+          vSpan.className = 'text-muted italic leading-relaxed';
+          vSpan.textContent = 'Community input needed.';
+        }
+        const editBtn = document.createElement('button');
+        editBtn.className = 'text-xs text-wine hover:underline whitespace-nowrap';
+        editBtn.textContent = value ? 'Suggest edit' : 'Add';
+        editBtn.addEventListener('click', () => {
+          alert('Inline edit form goes here. Wired up next.');
+        });
+        dd.appendChild(vSpan);
+        dd.appendChild(editBtn);
+        row.appendChild(dt);
+        row.appendChild(dd);
+        dl.appendChild(row);
+      });
+    }
+
+    function renderThreads(slug) {
+      const list = document.getElementById('dv-threads');
+      list.innerHTML = '';
+      const threads = SEED_THREADS[slug] || [];
+      const countEl = document.getElementById('dv-post-count');
+      const total = threads.reduce((acc, t) => acc + 1 + (t.replies ? t.replies.length : 0), 0);
+      countEl.textContent = total + ' post' + (total === 1 ? '' : 's');
+
+      if (threads.length === 0) {
+        const empty = document.createElement('li');
+        empty.className = 'border border-dashed border-rule p-6 text-sm text-muted leading-relaxed';
+        empty.innerHTML = 'No posts yet. <button class="text-wine hover:underline" id="dv-empty-post">Be the first &mdash; ask a question, share data, or open a critique.</button>';
+        list.appendChild(empty);
+        document.getElementById('dv-empty-post').addEventListener('click', () => {
+          alert('Posting flow goes here. Wired up next.');
+        });
+        return;
+      }
+
+      threads.forEach(t => {
+        list.appendChild(renderThreadNode(t, false));
+      });
+    }
+
+    function renderThreadNode(t, isReply) {
+      const li = document.createElement('li');
+      li.className = isReply ? 'border-l border-rule pl-4 ml-2 py-3' : 'border border-rule p-5 bg-paper';
+      li.dataset.type = t.type;
+
+      const meta = document.createElement('div');
+      meta.className = 'flex items-center gap-3 text-xs';
+      const typePill = document.createElement('span');
+      typePill.className = 'pill ' + typeColorClass(t.type);
+      typePill.textContent = t.type;
+      meta.appendChild(typePill);
+      const handleSpan = document.createElement('span');
+      handleSpan.className = 'text-muted';
+      handleSpan.textContent = '@' + t.handle + (t.on_ground ? ' · From the Ground' : '');
+      meta.appendChild(handleSpan);
+      li.appendChild(meta);
+
+      if (t.title) {
+        const h = document.createElement('h4');
+        h.className = 'font-serif-display text-xl text-ink mt-2 leading-snug';
+        h.textContent = t.title;
+        li.appendChild(h);
+      }
+      const p = document.createElement('p');
+      p.className = 'text-inksoft text-sm mt-2 leading-relaxed';
+      p.textContent = t.body;
+      li.appendChild(p);
+
+      const actions = document.createElement('div');
+      actions.className = 'mt-3 flex items-center gap-4 text-xs text-muted';
+      actions.innerHTML =
+        '<button class="hover:text-ink">&uarr; ' + (t.up || 0) + '</button>' +
+        '<button class="hover:text-ink">&darr; ' + (t.down || 0) + '</button>' +
+        '<button class="hover:text-wine">Reply</button>' +
+        '<button class="hover:text-ink ml-auto">Flag</button>';
+      li.appendChild(actions);
+
+      if (t.replies && t.replies.length) {
+        const ul = document.createElement('ul');
+        ul.className = 'mt-3 space-y-2';
+        t.replies.forEach(r => ul.appendChild(renderThreadNode(r, true)));
+        li.appendChild(ul);
+      }
+      return li;
+    }
+
+    // Filter buttons in destination view
+    function bindThreadFilters() {
+      document.querySelectorAll('.dv-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          document.querySelectorAll('.dv-filter').forEach(b => b.classList.remove('border-ink', 'text-ink'));
+          btn.classList.add('border-ink', 'text-ink');
+          document.querySelectorAll('#dv-threads > li').forEach(li => {
+            if (filter === 'ALL' || li.dataset.type === filter) {
+              li.classList.remove('hidden');
+            } else {
+              li.classList.add('hidden');
+            }
+          });
+        });
+      });
+    }
+
+    const INFRA_LABELS = {
+      shul:    'Shuls',
+      kashrus: 'Kashrus agencies',
+      mikvah:  'Mikvaos',
+      food:    'Kosher food',
+      chinuch: 'Chinuch',
+      eruv:    'Eruv',
+      kollel:  'Kollelim & batei midrash',
+      other:   'Other (chevra kadisha, gemachs, etc.)'
+    };
+    const INFRA_ORDER = ['shul', 'kashrus', 'mikvah', 'food', 'chinuch', 'eruv', 'kollel', 'other'];
+
+    function renderInfra(slug) {
+      const root = document.getElementById('dv-infra');
+      root.innerHTML = '';
+      const entries = SEED_INFRASTRUCTURE[slug] || [];
+      const grouped = {};
+      INFRA_ORDER.forEach(c => grouped[c] = []);
+      entries.forEach(e => { (grouped[e.category] || (grouped[e.category] = [])).push(e); });
+
+      INFRA_ORDER.forEach(cat => {
+        const list = grouped[cat] || [];
+        const details = document.createElement('details');
+        details.className = 'border border-rule bg-paper';
+        // Auto-expand the largest 2 categories so the page feels alive
+        if (list.length >= 3) details.open = true;
+        const summary = document.createElement('summary');
+        summary.className = 'cursor-pointer px-5 py-3 flex items-center justify-between';
+        summary.innerHTML =
+          '<span class="font-serif-display text-lg text-ink">' + INFRA_LABELS[cat] + '</span>' +
+          '<span class="text-xs text-muted">' + list.length + (list.length === 1 ? ' entry' : ' entries') + '</span>';
+        details.appendChild(summary);
+
+        const inner = document.createElement('div');
+        inner.className = 'border-t border-rule px-5 py-4';
+        if (list.length === 0) {
+          inner.innerHTML =
+            '<p class="text-sm text-muted italic leading-relaxed">' +
+              'No entries yet &mdash; if you know this city, please add what&rsquo;s here.' +
+            '</p>' +
+            '<button class="mt-3 text-xs text-wine hover:underline" data-add-cat="' + cat + '">+ Add a ' + INFRA_LABELS[cat].toLowerCase().replace(/s$/, '') + '</button>';
+        } else {
+          const ul = document.createElement('ul');
+          ul.className = 'divide-y divide-rule';
+          list.forEach(e => {
+            const li = document.createElement('li');
+            li.className = 'py-3 flex items-start justify-between gap-4';
+            const left = document.createElement('div');
+            left.innerHTML =
+              '<p class="text-ink font-medium">' + escapeHtml(e.name) +
+                (e.verified ? ' <span class="pill text-[#3F6B3F] ml-1" style="font-size:0.6rem">Verified by local</span>' : '') +
+              '</p>' +
+              (e.neighborhood ? '<p class="text-xs text-muted mt-1">' + escapeHtml(e.neighborhood) + '</p>' : '') +
+              (e.details ? '<p class="text-sm text-inksoft mt-1 leading-relaxed">' + escapeHtml(e.details) + '</p>' : '');
+            const right = document.createElement('div');
+            right.className = 'text-xs text-muted whitespace-nowrap flex flex-col items-end gap-1';
+            right.innerHTML =
+              '<button class="hover:text-ink">Edit</button>' +
+              '<button class="hover:text-ink">Still accurate?</button>';
+            li.appendChild(left);
+            li.appendChild(right);
+            ul.appendChild(li);
+          });
+          inner.appendChild(ul);
+        }
+        details.appendChild(inner);
+        root.appendChild(details);
+      });
+
+      // wire up "Add a ..." stubs
+      root.querySelectorAll('[data-add-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          alert('Add-infrastructure form goes here. Wired up next.');
+        });
+      });
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c =>
+        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    // -----------------------------------------------------------
+    // Hash router
+    // -----------------------------------------------------------
+    function parseHash() {
+      const h = window.location.hash || '#/';
+      // #/ , #/d/<slug> , #/propose , else fallback
+      if (h === '#/' || h === '' || h === '#') return { route: 'landing' };
+      const m = h.match(/^#\/d\/([a-z0-9-]+)/);
+      if (m) return { route: 'destination', slug: m[1] };
+      if (h.startsWith('#/propose')) return { route: 'propose' };
+      // Anchors on landing (#destinations, #discussion, #involved, #case)
+      // Treat as landing — browser will scroll.
+      return { route: 'landing' };
+    }
+
+    function showView(name) {
+      document.querySelectorAll('[data-view]').forEach(el => {
+        el.classList.toggle('hidden', el.dataset.view !== name);
+      });
+    }
+
+    function handleRoute() {
+      const r = parseHash();
+      if (r.route === 'destination') {
+        showView('destination');
+        renderDestinationView(r.slug);
+      } else if (r.route === 'propose') {
+        showView('landing');
+        alert('Propose-a-destination form goes here. Wired up next.');
+        history.replaceState(null, '', '#/');
+      } else {
+        showView('landing');
+        document.title = "The Pioneer Project — Let's figure this out together";
+      }
+    }
+
+    window.addEventListener('hashchange', handleRoute);
+
     function setYear() {
       const y = document.getElementById('year');
       if (y) y.textContent = new Date().getFullYear();
@@ -584,11 +1173,24 @@
       });
     }
 
+    function bindDestinationCtas() {
+      ['dv-interest-btn', 'dv-post-btn', 'dv-ground-btn', 'dv-infra-add'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('click', () => {
+          alert('This flow is wired up in the next step.');
+        });
+      });
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       renderDestinationsGrid();
       renderDiscussionList();
       setYear();
       bindCtaStubs();
+      bindThreadFilters();
+      bindDestinationCtas();
+      handleRoute();
     });
   </script>
 
