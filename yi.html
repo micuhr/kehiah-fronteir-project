@@ -207,11 +207,275 @@
     </section>
 
     <!-- ============================================================
-         DESTINATIONS  (filled in Step Y4)
+         DESTINATIONS
          ============================================================ -->
     <section id="destinations" class="rule-top px-5 sm:px-8">
       <div class="max-w-wide mx-auto py-20 sm:py-28">
-        <!-- destinations grid -->
+        <div class="flex items-end justify-between flex-wrap gap-4 mb-10">
+          <div>
+            <p class="text-xs tracking-wide text-wine mb-3">די מקומות</p>
+            <h2 class="font-heb-display text-4xl sm:text-5xl text-ink leading-tight">
+              שטעט אין באטראכט.
+            </h2>
+            <p class="text-inksoft mt-3 max-w-measure leading-relaxed">
+              יעדער איינער איז אן ארבעטנדיגע דאסיע. רעדאקטירט פעלדער, גיט צו
+              אינפראסטרוקטור, טענ׳ט זיך אין די פעדים. דער סטאטוס שפיגלט אפ וואו
+              די קהילה׳ס דיסקוסיע שטייט.
+            </p>
+          </div>
+          <div class="text-xs text-muted flex flex-wrap gap-1">
+            <span class="pill text-muted">פארגעשלאגן</span>
+            <span class="pill text-inksoft">אונטערגעזוכט</span>
+            <span class="pill text-wine">אין דיסקוסיע</span>
+            <span class="pill" style="color:#3F6B3F">האפנונגספול</span>
+            <span class="pill" style="color:#8A3A3A">נישט פאסיג</span>
+          </div>
+        </div>
+
+        <div id="destinations-grid"
+             class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- 1. Mexico City -->
+          <a href="#/d/mexico-city" class="block bg-paper border border-rule p-6 hover:border-ink transition-colors no-underline">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-heb-display text-2xl text-ink leading-tight">מעקסיקא סיטי</h3>
+                <p class="text-xs text-muted mt-1">מעקסיקא</p>
+              </div>
+              <span class="pill text-inksoft">אונטערגעזוכט</span>
+            </div>
+            <p class="text-inksoft text-sm mt-5 leading-relaxed">
+              א לאנג־באשטייענדע קהילה אין פּאלאנקא און טעקאמאטשאלקא. עטליכע
+              כוללים, שטארקע כשרות, א פולע חינוך־ליטער. שטארקער דאלאר,
+              וואקסנדיגע באזע פון רימאוט־ארבעטערס.
+            </p>
+            <p class="font-heb-display italic text-wine text-base mt-4">
+              ~55–60% ביליגערע הוצאות פון לעיקווד
+            </p>
+            <div class="rule-top mt-6 pt-4 flex items-center justify-between text-xs text-muted">
+              <span><span class="font-medium text-ink">14</span> פארפעלקער פאראינטרעסירט</span>
+              <span><span class="font-medium text-ink">23</span> פאסטן</span>
+            </div>
+          </a>
+
+          <!-- 2. Buenos Aires -->
+          <a href="#/d/buenos-aires" class="block bg-paper border border-rule p-6 hover:border-ink transition-colors no-underline">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-heb-display text-2xl text-ink leading-tight">בוענאס איירעס</h3>
+                <p class="text-xs text-muted mt-1">ארגענטינא</p>
+              </div>
+              <span class="pill text-wine">אין דיסקוסיע</span>
+            </div>
+            <p class="text-inksoft text-sm mt-5 leading-relaxed">
+              איינע פון די גרעסטע פרומע באפעלקערונגען אין לאטיין־אמעריקע. עטליכע
+              כוללים, כשרע רעסטוראנען, שולעס איבער די השקפה־ספעקטרום.
+              וואלוטע־וואקלעניש שניידט פון ביידע זייטן.
+            </p>
+            <p class="font-heb-display italic text-wine text-base mt-4">
+              ~60–65% ביליגער (פרנסה אין דאלאר)
+            </p>
+            <div class="rule-top mt-6 pt-4 flex items-center justify-between text-xs text-muted">
+              <span><span class="font-medium text-ink">9</span> פארפעלקער פאראינטרעסירט</span>
+              <span><span class="font-medium text-ink">18</span> פאסטן</span>
+            </div>
+          </a>
+
+          <!-- 3. Panama City -->
+          <a href="#/d/panama-city" class="block bg-paper border border-rule p-6 hover:border-ink transition-colors no-underline">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-heb-display text-2xl text-ink leading-tight">פאנאמא סיטי</h3>
+                <p class="text-xs text-muted mt-1">פאנאמא</p>
+              </div>
+              <span class="pill" style="color:#3F6B3F">האפנונגספול</span>
+            </div>
+            <p class="text-inksoft text-sm mt-5 leading-relaxed">
+              א קאמפאקטע, באשטייענדע ספרדישע קהילה. דאלאר־עקאנאמיע, EST צייט־זאנע,
+              קיין שפראך־בעריער פאר רימאוט־ארבעט, גלאטע באנקירונג.
+            </p>
+            <p class="font-heb-display italic text-wine text-base mt-4">
+              ~45–55% ביליגערע הוצאות
+            </p>
+            <div class="rule-top mt-6 pt-4 flex items-center justify-between text-xs text-muted">
+              <span><span class="font-medium text-ink">11</span> פארפעלקער פאראינטרעסירט</span>
+              <span><span class="font-medium text-ink">12</span> פאסטן</span>
+            </div>
+          </a>
+
+          <!-- 4. Budapest -->
+          <a href="#/d/budapest" class="block bg-paper border border-rule p-6 hover:border-ink transition-colors no-underline">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-heb-display text-2xl text-ink leading-tight">בודאפעסט</h3>
+                <p class="text-xs text-muted mt-1">אונגארן</p>
+              </div>
+              <span class="pill text-inksoft">אונטערגעזוכט</span>
+            </div>
+            <p class="text-inksoft text-sm mt-5 leading-relaxed">
+              א ווידער־אויפלעבנדע קהילה מיט חב״ד און א ישיבישע פרעזענץ. צוטריט
+              צו די EU, נידעריגע דירה־קאסטן, וואקסנדיגע ענגליש־רעדנדע באזע פון
+              רימאוט־ארבעטערס.
+            </p>
+            <p class="font-heb-display italic text-wine text-base mt-4">
+              ~55–65% ביליגערע הוצאות
+            </p>
+            <div class="rule-top mt-6 pt-4 flex items-center justify-between text-xs text-muted">
+              <span><span class="font-medium text-ink">6</span> פארפעלקער פאראינטרעסירט</span>
+              <span><span class="font-medium text-ink">9</span> פאסטן</span>
+            </div>
+          </a>
+
+          <!-- 5. Gibraltar -->
+          <a href="#/d/gibraltar" class="block bg-paper border border-rule p-6 hover:border-ink transition-colors no-underline">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-heb-display text-2xl text-ink leading-tight">דזשיבראלטאר</h3>
+                <p class="text-xs text-muted mt-1">דזשיבראלטאר</p>
+              </div>
+              <span class="pill text-muted">פארגעשלאגן</span>
+            </div>
+            <p class="text-inksoft text-sm mt-5 leading-relaxed">
+              א קליינע, ענגע, ענגליש־רעדנדע קהילה מיט אלטע ווארצלן. ערוב,
+              מקוואות, עטליכע שולן אין שפאצירן־ווייט. די הוצאות־פראגע איז נאך אפן.
+            </p>
+            <p class="font-heb-display italic text-wine text-base mt-4">
+              שפארעכץ אומקלאר &mdash; דארף צאלן
+            </p>
+            <div class="rule-top mt-6 pt-4 flex items-center justify-between text-xs text-muted">
+              <span><span class="font-medium text-ink">3</span> פארפעלקער פאראינטרעסירט</span>
+              <span><span class="font-medium text-ink">5</span> פאסטן</span>
+            </div>
+          </a>
+
+          <!-- 6. Casablanca -->
+          <a href="#/d/casablanca" class="block bg-paper border border-rule p-6 hover:border-ink transition-colors no-underline">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-heb-display text-2xl text-ink leading-tight">קאסאבלאנקא</h3>
+                <p class="text-xs text-muted mt-1">מאראקא</p>
+              </div>
+              <span class="pill text-muted">פארגעשלאגן</span>
+            </div>
+            <p class="text-inksoft text-sm mt-5 leading-relaxed">
+              היסטארישע מאַראַקאנער קהילה, פולע כשרות און מקוואות, פראנצויזיש־
+              רעדנדיג. אפענע פראגעס איבער חינוך אין ענגליש און צי אַשכּנזישע
+              פאמיליעס קענען זיך אריינקלייבן.
+            </p>
+            <p class="font-heb-display italic text-wine text-base mt-4">
+              ~60% ביליגערע הוצאות
+            </p>
+            <div class="rule-top mt-6 pt-4 flex items-center justify-between text-xs text-muted">
+              <span><span class="font-medium text-ink">4</span> פארפעלקער פאראינטרעסירט</span>
+              <span><span class="font-medium text-ink">7</span> פאסטן</span>
+            </div>
+          </a>
+
+          <!-- 7. Tzfat -->
+          <a href="#/d/tzfat" class="block bg-paper border border-rule p-6 hover:border-ink transition-colors no-underline">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-heb-display text-2xl text-ink leading-tight">צפת</h3>
+                <p class="text-xs text-muted mt-1">ארץ ישראל</p>
+              </div>
+              <span class="pill text-wine">אין דיסקוסיע</span>
+            </div>
+            <p class="text-inksoft text-sm mt-5 leading-relaxed">
+              אלטער יישוב, טיפע מסורה, נידעריגע דירה־קאסטן פאר ארץ ישראל. די
+              לוין־הפרש שלאגט אם שטארקסטן &mdash; אבער א רימאוט־פאראנט פרנסה אין
+              דאלאר דרייט אום דעם גאנצן חשבון.
+            </p>
+            <p class="font-heb-display italic text-wine text-base mt-4">
+              ~40–50% ביליגער פון לעיקווד
+            </p>
+            <div class="rule-top mt-6 pt-4 flex items-center justify-between text-xs text-muted">
+              <span><span class="font-medium text-ink">17</span> פארפעלקער פאראינטרעסירט</span>
+              <span><span class="font-medium text-ink">26</span> פאסטן</span>
+            </div>
+          </a>
+
+          <!-- 8. Arad -->
+          <a href="#/d/arad" class="block bg-paper border border-rule p-6 hover:border-ink transition-colors no-underline">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-heb-display text-2xl text-ink leading-tight">ערד</h3>
+                <p class="text-xs text-muted mt-1">ארץ ישראל</p>
+              </div>
+              <span class="pill text-inksoft">אונטערגעזוכט</span>
+            </div>
+            <p class="text-inksoft text-sm mt-5 leading-relaxed">
+              א חרדישע וואקסנדיגע שטאט מיט נייע שכונות, עטליכע כוללים, און דירות
+              פאר א פראקציע פון די מרכז־פרייזן.
+            </p>
+            <p class="font-heb-display italic text-wine text-base mt-4">
+              ~50–60% ביליגער פון לעיקווד
+            </p>
+            <div class="rule-top mt-6 pt-4 flex items-center justify-between text-xs text-muted">
+              <span><span class="font-medium text-ink">12</span> פארפעלקער פאראינטרעסירט</span>
+              <span><span class="font-medium text-ink">15</span> פאסטן</span>
+            </div>
+          </a>
+
+          <!-- 9. Johannesburg -->
+          <a href="#/d/johannesburg" class="block bg-paper border border-rule p-6 hover:border-ink transition-colors no-underline">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-heb-display text-2xl text-ink leading-tight">דזשאהאַנעסבורג</h3>
+                <p class="text-xs text-muted mt-1">דרום אפריקא</p>
+              </div>
+              <span class="pill text-muted">פארגעשלאגן</span>
+            </div>
+            <p class="text-inksoft text-sm mt-5 leading-relaxed">
+              באשטייענדע, ענגליש־רעדנדע קהילה מיט שולן, מקוואות, שולעס, און אן
+              ארבעטנדיגע ערוב איבער גלענהייזעל. וואלוטע און זיכערהייט פראגעס
+              צום אפוועגן.
+            </p>
+            <p class="font-heb-display italic text-wine text-base mt-4">
+              ~55–65% ביליגערע הוצאות
+            </p>
+            <div class="rule-top mt-6 pt-4 flex items-center justify-between text-xs text-muted">
+              <span><span class="font-medium text-ink">5</span> פארפעלקער פאראינטרעסירט</span>
+              <span><span class="font-medium text-ink">8</span> פאסטן</span>
+            </div>
+          </a>
+
+          <!-- 10. Antwerp -->
+          <a href="#/d/antwerp" class="block bg-paper border border-rule p-6 hover:border-ink transition-colors no-underline">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-heb-display text-2xl text-ink leading-tight">אנטווערפן</h3>
+                <p class="text-xs text-muted mt-1">בעלגיע</p>
+              </div>
+              <span class="pill text-wine">אין דיסקוסיע</span>
+            </div>
+            <p class="text-inksoft text-sm mt-5 leading-relaxed">
+              א הויפט־פרומער קנופ מיט יידיש־רעדנדע ישיבות און פולע אינפראסטרוקטור.
+              העכערע הוצאות־פרעמיע אקעגן אנדערע ציל־ערטער, אבער א באזונדערע
+              דיכטיגקייט פון חינוך.
+            </p>
+            <p class="font-heb-display italic text-wine text-base mt-4">
+              ~25–35% ביליגער &mdash; א פרעמיע־מקום
+            </p>
+            <div class="rule-top mt-6 pt-4 flex items-center justify-between text-xs text-muted">
+              <span><span class="font-medium text-ink">7</span> פארפעלקער פאראינטרעסירט</span>
+              <span><span class="font-medium text-ink">14</span> פאסטן</span>
+            </div>
+          </a>
+
+          <!-- 11. Propose a destination -->
+          <a href="#/propose"
+             class="block bg-paperalt/60 border border-dashed border-rule p-6 hover:border-wine hover:bg-paperalt transition-colors no-underline flex flex-col justify-center items-start min-h-[14rem]">
+            <span class="pill text-wine">פארשלאג</span>
+            <h3 class="font-heb-display text-2xl text-ink mt-4 leading-tight">
+              ווייסט איר וועגן א מקום וואס מיר פעלן?
+            </h3>
+            <p class="text-inksoft text-sm mt-3 leading-relaxed">
+              גיט צו א מקום־דאסיע. אפילו א גראבער דראַפט העלפט די נעקסטע מענטש.
+            </p>
+            <span class="text-wine text-sm mt-5">שטעלט פאר א מקום &larr;</span>
+          </a>
+
+        </div>
       </div>
     </section>
 
