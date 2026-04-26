@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Pioneer Project — Let's figure this out together</title>
+  <meta name="description"
+    content="A public, anonymous lab investigating where young couples can do their kollel years with existing kehillos and 50–65% lower cost of living." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper:    '#FAF8F3',
+            paperalt: '#F2EEE4',
+            ink:      '#1A2B47',
+            inksoft:  '#384C6B',
+            wine:     '#7A2E2E',
+            winesoft: '#9A4848',
+            rule:     '#D9D2C2',
+            muted:    '#6B6558'
+          },
+          fontFamily: {
+            serif: ['"EB Garamond"', 'Lora', 'Merriweather', 'Georgia', 'serif'],
+            sans:  ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          maxWidth: { measure: '38rem', wide: '64rem' }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body { background: #FAF8F3; color: #1A2B47; }
+    body { font-family: Inter, system-ui, -apple-system, sans-serif; }
+    .font-serif-display { font-family: 'EB Garamond', Lora, Merriweather, Georgia, serif; font-feature-settings: "lnum"; }
+    .rule-top { border-top: 1px solid #D9D2C2; }
+    .rule-bot { border-bottom: 1px solid #D9D2C2; }
+    .pill {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 0.15rem 0.5rem; border: 1px solid currentColor;
+      border-radius: 2px; font-weight: 600;
+    }
+    a.linklike { color: #7A2E2E; border-bottom: 1px solid #D9D2C2; }
+    a.linklike:hover { border-bottom-color: #7A2E2E; }
+    .hero-rule {
+      width: 3.5rem; height: 1px; background: #7A2E2E; display: block;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Top bar -->
+  <header class="rule-bot">
+    <div class="max-w-wide mx-auto px-5 sm:px-8 py-4 flex items-center justify-between">
+      <a href="#/" class="flex items-baseline gap-3 no-underline">
+        <span class="font-serif-display text-xl sm:text-2xl text-ink">The Pioneer Project</span>
+        <span class="hidden sm:inline text-xs uppercase tracking-widest text-muted">a community lab</span>
+      </a>
+      <nav class="text-sm text-inksoft flex items-center gap-5">
+        <a href="#destinations" class="hover:text-wine">Destinations</a>
+        <a href="#discussion" class="hover:text-wine">Discussion</a>
+        <a href="#involved" class="hover:text-wine">Get involved</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <!-- Hero -->
+    <section class="px-5 sm:px-8">
+      <div class="max-w-wide mx-auto pt-16 sm:pt-24 pb-16 sm:pb-24">
+        <p class="text-xs uppercase tracking-[0.2em] text-wine mb-6">Working paper · open to the kehillah</p>
+        <h1 class="font-serif-display text-5xl sm:text-7xl leading-[1.05] text-ink">
+          The math stopped working.
+        </h1>
+        <span class="hero-rule mt-8 mb-8"></span>
+        <p class="font-serif-display text-2xl sm:text-3xl text-inksoft max-w-measure leading-snug">
+          Let's figure out, together, where it still does.
+        </p>
+        <p class="font-serif-display italic text-lg sm:text-xl text-muted max-w-measure mt-6 leading-relaxed">
+          50–65% lower cost of living. Existing kehillos. Kollel years where you save instead of scramble.
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <a href="#case"
+             class="inline-flex items-center gap-2 bg-ink text-paper px-5 py-3 text-sm font-medium hover:bg-wine transition-colors">
+            Read the case
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="#destinations" class="text-sm text-inksoft hover:text-wine underline-offset-4 hover:underline">
+            Skip to the destinations
+          </a>
+        </div>
+
+        <p class="text-xs text-muted mt-10">Anonymous. Open. Bezras Hashem.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // App bootstrap will live here in later steps.
+  </script>
+</body>
+</html>
