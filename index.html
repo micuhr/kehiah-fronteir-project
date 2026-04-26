@@ -14,6 +14,25 @@
     rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- =============================================================
+       Supabase configuration
+       =============================================================
+       Fill in the URL and anon (publishable) key from your Supabase
+       project. While these are placeholders, the site renders entirely
+       from in-memory seed data so the landing page still feels
+       complete with zero activity.
+
+       After running schema.sql in your Supabase SQL editor, edit the
+       two strings below. No build step required.
+  -->
+  <script>
+    window.PIONEER_CONFIG = {
+      SUPABASE_URL:      'YOUR_SUPABASE_URL',      // e.g. https://abcd1234.supabase.co
+      SUPABASE_ANON_KEY: 'YOUR_SUPABASE_ANON_KEY'  // anon / publishable key
+    };
+  </script>
   <script>
     tailwind.config = {
       theme: {
@@ -499,6 +518,269 @@
 
   <script>
     // -----------------------------------------------------------
+    // Supabase client (optional — falls back to seed data if config
+    // placeholders are not filled in)
+    // -----------------------------------------------------------
+    const PIONEER = (function () {
+      const cfg = window.PIONEER_CONFIG || {};
+      const configured =
+        cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY &&
+        !/^YOUR_/.test(cfg.SUPABASE_URL) &&
+        !/^YOUR_/.test(cfg.SUPABASE_ANON_KEY);
+      let client = null;
+      if (configured && window.supabase && window.supabase.createClient) {
+        try {
+          client = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, {
+            auth: { persistSession: false }
+          });
+        } catch (e) {
+          console.warn('Supabase init failed; using seed data.', e);
+        }
+      }
+      if (!configured) {
+        console.info('Pioneer Project: Supabase not configured — rendering from seed data.');
+      }
+      return { client, configured: !!client };
+    })();
+
+    // -----------------------------------------------------------
+    // Anonymous handle management (localStorage; no email, no password)
+    // -----------------------------------------------------------
+    const HANDLE_KEY = 'pioneer.handle';
+    const HANDLE_TAG_KEY = 'pioneer.handle.tag';
+
+    function getHandle() {
+      try { return localStorage.getItem(HANDLE_KEY) || null; }
+      catch (e) { return null; }
+    }
+    function setHandle(h, tag) {
+      try {
+        localStorage.setItem(HANDLE_KEY, h);
+        if (tag) localStorage.setItem(HANDLE_TAG_KEY, tag);
+      } catch (e) { /* ignore */ }
+    }
+    function getHandleTag() {
+      try { return localStorage.getItem(HANDLE_TAG_KEY) || null; }
+      catch (e) { return null; }
+    }
+    function clearHandle() {
+      try {
+        localStorage.removeItem(HANDLE_KEY);
+        localStorage.removeItem(HANDLE_TAG_KEY);
+      } catch (e) { /* ignore */ }
+    }
+
+    // Ensure a handle exists. If not, prompt for one. Returns the handle
+    // string, or null if the user cancelled.
+    function ensureHandle() {
+      let h = getHandle();
+      if (h) return h;
+      const raw = window.prompt(
+        'Pick a one-time anonymous handle.\n\n' +
+        'No email. No password. It lives only in this browser, and is sent ' +
+        'with each post you make.\n\n' +
+        'Handle (letters, numbers, dashes; 3–24 chars):'
+      );
+      if (raw == null) return null;
+      const cleaned = String(raw).trim().toLowerCase().replace(/[^a-z0-9-]/g, '-').replace(/-+/g, '-').slice(0, 24);
+      if (cleaned.length < 3) {
+        alert('Handle is too short. Try again.');
+        return null;
+      }
+      setHandle(cleaned);
+      return cleaned;
+    }
+
+    // -----------------------------------------------------------
+    // Data layer — Supabase first, seed fallback
+    // -----------------------------------------------------------
+    const DATA = {
+      async listDestinations() {
+        if (PIONEER.configured) {
+          const { data, error } = await PIONEER.client
+            .from('destinations')
+            .select('id, slug, name, country, status, pitch, fields, feasibility_score, created_at')
+            .order('created_at', { ascending: true });
+          if (!error && data && data.length) return data.map(d => ({
+            id: d.id, slug: d.slug, name: d.name, country: d.country, status: d.status,
+            pitch: d.pitch || '', savings_text: (d.fields && d.fields.savings_text) || '—',
+            interest: (d.fields && d.fields.interest_count) || 0,
+            posts:    (d.fields && d.fields.post_count)     || 0,
+            feasibility_score: d.feasibility_score
+          }));
+          if (error) console.warn('listDestinations error', error);
+        }
+        return SEED_DESTINATIONS.slice();
+      },
+
+      async listRecentPosts(limit = 5) {
+        if (PIONEER.configured) {
+          const { data, error } = await PIONEER.client
+            .from('posts')
+            .select('id, type, title, body, handle, self_tag, on_ground, created_at, destination_id, destinations(slug, name)')
+            .order('created_at', { ascending: false })
+            .limit(limit);
+          if (!error && data && data.length) {
+            return data.map(p => ({
+              type: p.type, title: p.title, excerpt: p.body || '',
+              handle: p.handle, self_tag: p.self_tag, on_ground: !!p.on_ground,
+              dest_slug: p.destinations ? p.destinations.slug : null,
+              minutes_ago: minutesSince(p.created_at)
+            }));
+          }
+          if (error) console.warn('listRecentPosts error', error);
+        }
+        return SEED_POSTS.slice(0, limit);
+      },
+
+      async listThreads(slug) {
+        if (PIONEER.configured) {
+          // Fetch top-level posts for the destination, then their replies.
+          const dest = await this._destinationBySlug(slug);
+          if (!dest) return SEED_THREADS[slug] || [];
+          const { data: tops, error: e1 } = await PIONEER.client
+            .from('posts')
+            .select('*')
+            .eq('destination_id', dest.id)
+            .is('parent_id', null)
+            .order('created_at', { ascending: false });
+          if (e1) { console.warn(e1); return SEED_THREADS[slug] || []; }
+          const ids = tops.map(t => t.id);
+          let replies = [];
+          if (ids.length) {
+            const { data: r } = await PIONEER.client
+              .from('posts').select('*')
+              .in('parent_id', ids)
+              .order('created_at', { ascending: true });
+            replies = r || [];
+          }
+          return tops.map(t => ({
+            type: t.type, title: t.title, body: t.body, handle: t.handle,
+            self_tag: t.self_tag, on_ground: t.on_ground,
+            up: t.upvotes, down: t.downvotes,
+            replies: replies.filter(r => r.parent_id === t.id).map(r => ({
+              type: r.type, body: r.body, handle: r.handle, self_tag: r.self_tag,
+              on_ground: r.on_ground, up: r.upvotes, down: r.downvotes
+            }))
+          }));
+        }
+        return SEED_THREADS[slug] || [];
+      },
+
+      async listInfrastructure(slug) {
+        if (PIONEER.configured) {
+          const dest = await this._destinationBySlug(slug);
+          if (!dest) return SEED_INFRASTRUCTURE[slug] || [];
+          const { data, error } = await PIONEER.client
+            .from('infrastructure')
+            .select('*')
+            .eq('destination_id', dest.id)
+            .order('created_at', { ascending: true });
+          if (!error && data) {
+            return data.map(e => ({
+              category: e.category, name: e.name, neighborhood: e.neighborhood,
+              details: (e.details && e.details.summary) || '',
+              verified: e.verified_by_local
+            }));
+          }
+        }
+        return SEED_INFRASTRUCTURE[slug] || [];
+      },
+
+      async createPost({ destination_slug, parent_id = null, type, title, body }) {
+        const handle = ensureHandle();
+        if (!handle) return { ok: false, reason: 'no-handle' };
+        if (!PIONEER.configured) {
+          alert('Supabase isn\'t connected yet. Your post would have been:\n\n' +
+                '[' + type + '] ' + (title ? title + '\n\n' : '') + body +
+                '\n\n— @' + handle);
+          return { ok: false, reason: 'not-configured' };
+        }
+        const dest = destination_slug ? await this._destinationBySlug(destination_slug) : null;
+        const { error } = await PIONEER.client.from('posts').insert({
+          destination_id: dest ? dest.id : null,
+          parent_id, type, title, body, handle,
+          self_tag: getHandleTag()
+        });
+        if (error) { alert('Could not post: ' + error.message); return { ok: false, reason: 'error' }; }
+        return { ok: true };
+      },
+
+      async addInterest({ destination_slug, stage, conditions }) {
+        const handle = ensureHandle();
+        if (!handle) return { ok: false, reason: 'no-handle' };
+        if (!PIONEER.configured) {
+          alert('Supabase isn\'t connected yet. Your interest would have been recorded as:\n\n' +
+                '@' + handle + ' · ' + (destination_slug || 'any destination') +
+                (stage ? ' · ' + stage : '') +
+                (conditions ? '\n\nConditions: ' + conditions : ''));
+          return { ok: false, reason: 'not-configured' };
+        }
+        const dest = destination_slug ? await this._destinationBySlug(destination_slug) : null;
+        const { error } = await PIONEER.client.from('interest').insert({
+          destination_id: dest ? dest.id : null,
+          handle, stage, conditions
+        });
+        if (error) { alert('Could not save: ' + error.message); return { ok: false, reason: 'error' }; }
+        return { ok: true };
+      },
+
+      async suggestFieldEdit({ destination_slug, field_name, new_value, old_value }) {
+        const handle = ensureHandle();
+        if (!handle) return { ok: false, reason: 'no-handle' };
+        if (!PIONEER.configured) {
+          alert('Supabase isn\'t connected yet. Your edit would have been recorded as:\n\n' +
+                field_name + ': ' + new_value + '\n— @' + handle);
+          return { ok: false, reason: 'not-configured' };
+        }
+        const dest = await this._destinationBySlug(destination_slug);
+        if (!dest) return { ok: false, reason: 'unknown-destination' };
+        // Update the destination's fields jsonb
+        const merged = Object.assign({}, dest.fields || {}, { [field_name]: new_value });
+        await PIONEER.client.from('destinations').update({ fields: merged }).eq('id', dest.id);
+        await PIONEER.client.from('field_edits').insert({
+          destination_id: dest.id, field_name, old_value, new_value, handle
+        });
+        return { ok: true };
+      },
+
+      async addInfrastructure({ destination_slug, category, name, neighborhood, summary, contact }) {
+        const handle = ensureHandle();
+        if (!handle) return { ok: false, reason: 'no-handle' };
+        if (!PIONEER.configured) {
+          alert('Supabase isn\'t connected yet. Your entry would have been:\n\n' +
+                '[' + category + '] ' + name + (neighborhood ? ' · ' + neighborhood : '') +
+                (summary ? '\n' + summary : '') + '\n\n— @' + handle);
+          return { ok: false, reason: 'not-configured' };
+        }
+        const dest = await this._destinationBySlug(destination_slug);
+        if (!dest) return { ok: false, reason: 'unknown-destination' };
+        const { error } = await PIONEER.client.from('infrastructure').insert({
+          destination_id: dest.id, category, name, neighborhood,
+          details: summary ? { summary } : {}, contact, added_by: handle
+        });
+        if (error) { alert('Could not add: ' + error.message); return { ok: false, reason: 'error' }; }
+        return { ok: true };
+      },
+
+      // ----- internal -----
+      _destCache: null,
+      async _destinationBySlug(slug) {
+        if (!PIONEER.configured) return null;
+        if (!this._destCache) {
+          const { data } = await PIONEER.client.from('destinations').select('id, slug, fields');
+          this._destCache = data || [];
+        }
+        return this._destCache.find(d => d.slug === slug) || null;
+      }
+    };
+
+    function minutesSince(iso) {
+      try { return Math.max(1, Math.floor((Date.now() - new Date(iso).getTime()) / 60000)); }
+      catch (e) { return 0; }
+    }
+
+    // -----------------------------------------------------------
     // Hardcoded seed destinations (will move to seed.js / Supabase)
     // -----------------------------------------------------------
     const SEED_DESTINATIONS = [
@@ -817,12 +1099,13 @@
       return d ? d.name : 'General';
     }
 
-    function renderDiscussionList() {
+    async function renderDiscussionList() {
       const list = document.getElementById('discussion-list');
       if (!list) return;
       list.innerHTML = '';
       const tpl = document.getElementById('discussion-item-template');
-      SEED_POSTS.forEach(p => {
+      const posts = await DATA.listRecentPosts(5);
+      posts.forEach(p => {
         const node = tpl.content.cloneNode(true);
         const a = node.querySelector('a');
         a.href = '#/d/' + p.dest_slug;
@@ -854,12 +1137,13 @@
       }
     }
 
-    function renderDestinationsGrid() {
+    async function renderDestinationsGrid() {
       const grid = document.getElementById('destinations-grid');
       if (!grid) return;
       grid.innerHTML = '';
       const tpl = document.getElementById('card-template');
-      SEED_DESTINATIONS.forEach(d => {
+      const list = await DATA.listDestinations();
+      list.forEach(d => {
         const node = tpl.content.cloneNode(true);
         const a = node.querySelector('a.card');
         a.href = '#/d/' + d.slug;
@@ -937,8 +1221,14 @@
         const editBtn = document.createElement('button');
         editBtn.className = 'text-xs text-wine hover:underline whitespace-nowrap';
         editBtn.textContent = value ? 'Suggest edit' : 'Add';
-        editBtn.addEventListener('click', () => {
-          alert('Inline edit form goes here. Wired up next.');
+        editBtn.addEventListener('click', async () => {
+          const next = window.prompt('Update — ' + def.label + '\n\nCurrent value:\n' + (value || '(empty)') + '\n\nNew value:', value || '');
+          if (next == null || next.trim() === '' || next === value) return;
+          const r = await DATA.suggestFieldEdit({
+            destination_slug: slug, field_name: def.key,
+            new_value: next.trim(), old_value: value || null
+          });
+          if (r.ok) renderFields(slug);
         });
         dd.appendChild(vSpan);
         dd.appendChild(editBtn);
@@ -948,10 +1238,10 @@
       });
     }
 
-    function renderThreads(slug) {
+    async function renderThreads(slug) {
       const list = document.getElementById('dv-threads');
       list.innerHTML = '';
-      const threads = SEED_THREADS[slug] || [];
+      const threads = await DATA.listThreads(slug);
       const countEl = document.getElementById('dv-post-count');
       const total = threads.reduce((acc, t) => acc + 1 + (t.replies ? t.replies.length : 0), 0);
       countEl.textContent = total + ' post' + (total === 1 ? '' : 's');
@@ -1048,10 +1338,10 @@
     };
     const INFRA_ORDER = ['shul', 'kashrus', 'mikvah', 'food', 'chinuch', 'eruv', 'kollel', 'other'];
 
-    function renderInfra(slug) {
+    async function renderInfra(slug) {
       const root = document.getElementById('dv-infra');
       root.innerHTML = '';
-      const entries = SEED_INFRASTRUCTURE[slug] || [];
+      const entries = await DATA.listInfrastructure(slug);
       const grouped = {};
       INFRA_ORDER.forEach(c => grouped[c] = []);
       entries.forEach(e => { (grouped[e.category] || (grouped[e.category] = [])).push(e); });
@@ -1105,10 +1395,10 @@
         root.appendChild(details);
       });
 
-      // wire up "Add a ..." stubs
+      // wire up per-category "Add a ..." buttons
       root.querySelectorAll('[data-add-cat]').forEach(btn => {
         btn.addEventListener('click', () => {
-          alert('Add-infrastructure form goes here. Wired up next.');
+          promptInfraAdd(slug, btn.dataset.addCat);
         });
       });
     }
@@ -1146,12 +1436,34 @@
         renderDestinationView(r.slug);
       } else if (r.route === 'propose') {
         showView('landing');
-        alert('Propose-a-destination form goes here. Wired up next.');
-        history.replaceState(null, '', '#/');
+        proposeDestinationFlow();
+        history.replaceState(null, '', '#/destinations');
       } else {
         showView('landing');
         document.title = "The Pioneer Project — Let's figure this out together";
       }
+    }
+
+    async function proposeDestinationFlow() {
+      if (!ensureHandle()) return;
+      const name = window.prompt('Propose a destination — name (e.g. "Porto")');
+      if (!name) return;
+      const country = window.prompt('Country');
+      if (!country) return;
+      const pitch = window.prompt('One-line pitch (existing kehillah, savings ballpark, what makes it interesting)');
+      const slug = name.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      if (!PIONEER.configured) {
+        alert('Supabase isn\'t connected yet. Your proposal would have been:\n\n' +
+              name + ', ' + country + '\n' + (pitch || ''));
+        return;
+      }
+      const { error } = await PIONEER.client.from('destinations').insert({
+        slug, name, country, status: 'PROPOSED', pitch,
+        fields: { savings_text: 'Community input needed', interest_count: 0, post_count: 0 }
+      });
+      if (error) { alert('Could not save: ' + error.message); return; }
+      alert('Proposed. The kehillah will weigh in.');
+      renderDestinationsGrid();
     }
 
     window.addEventListener('hashchange', handleRoute);
@@ -1162,25 +1474,102 @@
     }
 
     function bindCtaStubs() {
-      ['cta-post', 'cta-interest', 'cta-ground'].forEach(id => {
-        const btn = document.getElementById(id);
-        if (!btn) return;
-        btn.addEventListener('click', () => {
-          // Real flows wired up in a later step. For now: a noticeable but
-          // non-blocking nudge so the CTA isn't a dead button.
-          alert('Posting flow goes here (handle picker + form). Wired up next.');
+      const post = document.getElementById('cta-post');
+      if (post) post.addEventListener('click', async () => {
+        const h = ensureHandle();
+        if (!h) return;
+        const body = window.prompt('Post anonymously as @' + h + '.\n\nWhat would you like to say? (a question, a critique, a story, or a piece of data)');
+        if (!body || !body.trim()) return;
+        await DATA.createPost({ destination_slug: null, type: 'QUESTION', title: null, body: body.trim() });
+        renderDiscussionList();
+      });
+
+      const interest = document.getElementById('cta-interest');
+      if (interest) interest.addEventListener('click', async () => {
+        const h = ensureHandle();
+        if (!h) return;
+        const which = window.prompt('Which destination(s)? (slug or comma-separated, blank = any)');
+        const stage = window.prompt('Stage of life? e.g. "engaged", "year 1 kollel", "parents of school-age"');
+        const conds = window.prompt('What would have to be true for you to actually go? (optional)');
+        await DATA.addInterest({
+          destination_slug: which && which.trim() ? which.trim().split(',')[0].trim() : null,
+          stage: stage || null,
+          conditions: conds || null
+        });
+      });
+
+      const ground = document.getElementById('cta-ground');
+      if (ground) ground.addEventListener('click', async () => {
+        const h = ensureHandle();
+        if (!h) return;
+        const slug = window.prompt('Which destination are you on the ground for? (slug, e.g. "mexico-city")');
+        if (!slug) return;
+        const note = window.prompt('Tell us briefly what gives you visibility there:');
+        await DATA.createPost({
+          destination_slug: slug.trim(), type: 'STORY',
+          title: 'Requesting "From the Ground" badge',
+          body: (note || '(no note)') + '\n\n— Requested badge for ' + slug.trim()
         });
       });
     }
 
+    function currentSlug() {
+      const r = parseHash();
+      return r.route === 'destination' ? r.slug : null;
+    }
+
     function bindDestinationCtas() {
-      ['dv-interest-btn', 'dv-post-btn', 'dv-ground-btn', 'dv-infra-add'].forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.addEventListener('click', () => {
-          alert('This flow is wired up in the next step.');
-        });
+      const ib = document.getElementById('dv-interest-btn');
+      if (ib) ib.addEventListener('click', async () => {
+        const slug = currentSlug(); if (!slug) return;
+        if (!ensureHandle()) return;
+        const stage = window.prompt('Stage of life? e.g. "engaged", "year 1 kollel"');
+        const conds = window.prompt('What would have to be true for you to actually go?');
+        await DATA.addInterest({ destination_slug: slug, stage: stage || null, conditions: conds || null });
+        alert('Recorded. Thank you.');
       });
+
+      const pb = document.getElementById('dv-post-btn');
+      if (pb) pb.addEventListener('click', async () => {
+        const slug = currentSlug(); if (!slug) return;
+        if (!ensureHandle()) return;
+        const type = (window.prompt('Post type? (PROPOSAL / CRITIQUE / QUESTION / STORY / DATA / SHAYLA)') || 'QUESTION').toUpperCase();
+        const title = window.prompt('Title (optional):') || null;
+        const body  = window.prompt('Body:');
+        if (!body || !body.trim()) return;
+        const r = await DATA.createPost({ destination_slug: slug, type, title, body: body.trim() });
+        if (r.ok) renderThreads(slug);
+      });
+
+      const gb = document.getElementById('dv-ground-btn');
+      if (gb) gb.addEventListener('click', async () => {
+        const slug = currentSlug(); if (!slug) return;
+        if (!ensureHandle()) return;
+        const note = window.prompt('Tell us briefly what gives you visibility there:');
+        await DATA.createPost({
+          destination_slug: slug, type: 'STORY',
+          title: 'Requesting "From the Ground" badge',
+          body: (note || '(no note)')
+        });
+        alert('Submitted. An askan will verify.');
+      });
+
+      const ia = document.getElementById('dv-infra-add');
+      if (ia) ia.addEventListener('click', () => promptInfraAdd(currentSlug(), null));
+    }
+
+    async function promptInfraAdd(slug, presetCategory) {
+      if (!slug) return;
+      if (!ensureHandle()) return;
+      const cat = presetCategory || (window.prompt('Category? (shul / kashrus / mikvah / food / chinuch / eruv / kollel / other)') || '').toLowerCase();
+      if (!INFRA_LABELS[cat]) { alert('Unknown category.'); return; }
+      const name = window.prompt('Name (e.g. "Maguen David — Tecamachalco")');
+      if (!name) return;
+      const neighborhood = window.prompt('Neighborhood (optional)') || null;
+      const summary = window.prompt('One-line description (nusach, hours, hechsher, etc.)') || null;
+      const contact = window.prompt('Contact / website / phone (optional)') || null;
+      const r = await DATA.addInfrastructure({ destination_slug: slug, category: cat, name, neighborhood, summary, contact });
+      if (r.ok) renderInfra(slug);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
