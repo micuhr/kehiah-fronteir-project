@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="yi" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>די פיאניר פראיעקט — לאמיר עס צוזאמען ארויסטרעפן</title>
+  <meta name="description"
+    content="אן אנאנימער עפנטלעכער לאבאראטאריע פאר די קהילה: וואו קענען יונגע פארפעלקער טאן זייערע כולל יארן מיט באשטייענדע קהילות און 50–65% ביליגערע הוצאות." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;600;700&family=Heebo:wght@400;500;600;700&family=Noto+Sans+Hebrew:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper:    '#FAF8F3',
+            paperalt: '#F2EEE4',
+            ink:      '#1A2B47',
+            inksoft:  '#384C6B',
+            wine:     '#7A2E2E',
+            winesoft: '#9A4848',
+            rule:     '#D9D2C2',
+            muted:    '#6B6558'
+          },
+          fontFamily: {
+            heb:     ['"Frank Ruhl Libre"', '"David Libre"', '"Times New Roman"', 'serif'],
+            hebbody: ['Heebo', '"Noto Sans Hebrew"', 'system-ui', 'sans-serif'],
+            ltn:     ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          maxWidth: { measure: '38rem', wide: '64rem' }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body { background: #FAF8F3; color: #1A2B47; }
+    body {
+      font-family: 'Heebo', 'Noto Sans Hebrew', system-ui, sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+    .font-heb-display {
+      font-family: 'Frank Ruhl Libre', 'David Libre', 'Times New Roman', serif;
+    }
+    .font-ltn { font-family: Inter, system-ui, -apple-system, sans-serif; }
+
+    .rule-top { border-top: 1px solid #D9D2C2; }
+    .rule-bot { border-bottom: 1px solid #D9D2C2; }
+
+    .pill {
+      display: inline-block; font-size: 0.75rem; letter-spacing: 0.04em;
+      padding: 0.15rem 0.55rem; border: 1px solid currentColor;
+      border-radius: 2px; font-weight: 600;
+    }
+    .pill-ltn {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 0.15rem 0.5rem; border: 1px solid currentColor;
+      border-radius: 2px; font-weight: 600; font-family: Inter, sans-serif;
+    }
+
+    .hero-rule { width: 3.5rem; height: 1px; background: #7A2E2E; display: block; }
+
+    /* RTL-friendly flips: arrows render correctly */
+    .arrow-back::before { content: '←'; margin-inline-end: 0.4em; }
+    .arrow-fwd::after   { content: '←'; margin-inline-start: 0.4em; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Top bar -->
+  <header class="rule-bot">
+    <div class="max-w-wide mx-auto px-5 sm:px-8 py-4 flex items-center justify-between">
+      <a href="#/" class="flex items-baseline gap-3 no-underline">
+        <span class="font-heb-display text-xl sm:text-2xl text-ink">די פיאניר פראיעקט</span>
+        <span class="hidden sm:inline text-xs text-muted">א קהילה לאבאראטאריע</span>
+      </a>
+      <nav class="text-sm text-inksoft flex items-center gap-5">
+        <a href="#destinations" class="hover:text-wine">מקומות</a>
+        <a href="#discussion"   class="hover:text-wine">דיסקוסיע</a>
+        <a href="#involved"     class="hover:text-wine">באטייליגן זיך</a>
+        <a href="index.html"
+           class="text-xs uppercase tracking-widest text-muted hover:text-wine border-r border-rule pr-5"
+           lang="en" dir="ltr"
+           style="font-family: Inter, system-ui, -apple-system, sans-serif;">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <!-- ============================================================
+         HERO
+         ============================================================ -->
+    <section id="hero" class="px-5 sm:px-8">
+      <div class="max-w-wide mx-auto pt-16 sm:pt-24 pb-16 sm:pb-24">
+        <p class="text-xs tracking-wide text-wine mb-6">אן ארבעטס־באריכט &middot; אפן פאר די קהילה</p>
+
+        <h1 class="font-heb-display text-5xl sm:text-7xl leading-[1.15] text-ink">
+          די חשבון רעכט שוין נישט.
+        </h1>
+
+        <span class="hero-rule mt-8 mb-8"></span>
+
+        <p class="font-heb-display text-2xl sm:text-3xl text-inksoft max-w-measure leading-snug">
+          לאמיר ארויסטרעפן צוזאמען וואו עס רעכט יא.
+        </p>
+
+        <p class="font-heb-display italic text-lg sm:text-xl text-muted max-w-measure mt-6 leading-relaxed">
+          50–65% ביליגערע הוצאות. באשטייענדע קהילות. כולל יארן וואו מ׳שפארט אַוועק
+          אַנשטאט אריינפאלן אין חובות.
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <a href="#case"
+             class="inline-flex items-center bg-ink text-paper px-5 py-3 text-sm font-medium hover:bg-wine transition-colors">
+            לייענט די סברא
+            <span class="mr-2" aria-hidden="true">&larr;</span>
+          </a>
+          <a href="#destinations" class="text-sm text-inksoft hover:text-wine underline-offset-4 hover:underline">
+            ספרינגט אריבער צו די מקומות
+          </a>
+        </div>
+
+        <p class="text-xs text-muted mt-10">אנאנים. אפן. בעזה״י.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         THE CASE
+         ============================================================ -->
+    <section id="case" class="rule-top px-5 sm:px-8 bg-paperalt/40">
+      <div class="max-w-wide mx-auto py-20 sm:py-28">
+        <p class="text-xs tracking-wide text-wine mb-3">די סברא</p>
+        <h2 class="font-heb-display text-4xl sm:text-5xl text-ink leading-tight max-w-3xl">
+          לאמיר עס צוזאמען ארויסטרעפן.
+        </h2>
+        <p class="text-inksoft mt-4 max-w-measure leading-relaxed">
+          פיר קורצע יסודות. שטעלט זיך אקעגן יעדן איינעם פון זיי אין די דיסקוסיע אונטן.
+        </p>
+
+        <ol class="mt-14 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-14 list-none p-0">
+
+          <li>
+            <div class="flex items-baseline gap-4">
+              <span class="font-heb-display text-3xl text-wine">.1</span>
+              <h3 class="font-heb-display text-2xl text-ink leading-snug">
+                מיר טענ׳ן זיך נישט וועגן די פראבלעם. אלע ווייסן.
+              </h3>
+            </div>
+            <p class="mt-4 text-inksoft leading-relaxed max-w-measure">
+              דאס איז נישט קיין וועבזייטל וועגן פארוואס לעיקווד האט זיך געבראכן.
+              דאס איז א וועבזייטל וועגן צי מיר קענען בויען עפעס &mdash; צוזאמען,
+              אנאנים, אפן &mdash; וואס וועט פאקטיש פאררעכטן די זאך פאר די קומענדיגער דור.
+            </p>
+          </li>
+
+          <li>
+            <div class="flex items-baseline gap-4">
+              <span class="font-heb-display text-3xl text-wine">.2</span>
+              <h3 class="font-heb-display text-2xl text-ink leading-snug">
+                די געדאנק פון כולל אין אויסלאנד.
+              </h3>
+            </div>
+            <p class="mt-4 text-inksoft leading-relaxed max-w-measure">
+              די ערשטע 3&ndash;5 יאר נאך חתונה זענען די כולל יארן. די יארן זענען
+              שטענדיג געווען די פינאנציעל שווערסטע. זיי דארפן נישט פאסירן אין די
+              אלערטייערסטע ציפ־קאודן אויף די וועלט. עס זענען דא לענדער מיט עכט
+              אידישקייט &mdash; קהילות וואס באשטייען שוין דורות &mdash; וואו דער
+              זעלבער דאלאר גייט 2&ndash;3 מאל ווייטער. דער מאן אין כולל, די פרוי
+              ארבעט רימאוט, און דאס פארפאלק ענדיגט זיך מיט שפארעכץ אַנשטאט חובות.
+            </p>
+          </li>
+
+          <li>
+            <div class="flex items-baseline gap-4">
+              <span class="font-heb-display text-3xl text-wine">.3</span>
+              <h3 class="font-heb-display text-2xl text-ink leading-snug">
+                פארוואס יעצט.
+              </h3>
+            </div>
+            <p class="mt-4 text-inksoft leading-relaxed max-w-measure">
+              צוויי זאכן האבן זיך געענדערט: רימאוט־ארבעט האט געמאכט די פרוי׳ס
+              פרנסה פארטאטיוו, און
+              <em class="font-heb-display">גרעין</em>־סטיל גרופע איבערוואנדערונג
+              מיינט אז קיינער דארף נישט גיין אליין. ביידע שטיקלעך זענען ענדליך אין פלאץ.
+            </p>
+          </li>
+
+          <li>
+            <div class="flex items-baseline gap-4">
+              <span class="font-heb-display text-3xl text-wine">.4</span>
+              <h3 class="font-heb-display text-2xl text-ink leading-snug">
+                וואס דאס וועבזייטל איז.
+              </h3>
+            </div>
+            <p class="mt-4 text-inksoft leading-relaxed max-w-measure">
+              א לאבאראטאריע. א ארבעטס־פלאץ. א פלאץ צו טענה׳ן. שטעלט פאר מקומות.
+              קריטיקירט זיי. דריקט זיי. זאגט וואס איר ווייסט. פרעגט וואס איר
+              ווייסט נישט. אויב אפילו <em>איין</em> מקום ארבעט, ענדערט עס דעם
+              חשבון פאר אלעמען וואס קומט נאך. לאמיר עס צוזאמען ארויסטרעפן.
+            </p>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         DESTINATIONS
+         ============================================================ -->
+    <section id="destinations" class="rule-top px-5 sm:px-8">
+      <div class="max-w-wide mx-auto py-20 sm:py-28">
+        <div class="flex items-end justify-between flex-wrap gap-4 mb-10">
+          <div>
+            <p class="text-xs tracking-wide text-wine mb-3">די מקומות</p>
+            <h2 class="font-heb-display text-4xl sm:text-5xl text-ink leading-tight">
+              שטעט אין באטראכט.
+            </h2>
+            <p class="text-inksoft mt-3 max-w-measure leading-relaxed">
+              יעדער איינער איז אן ארבעטנדיגע דאסיע. רעדאקטירט פעלדער, גיט צו
+              אינפראסטרוקטור, טענ׳ט זיך אין די פעדים. דער סטאטוס שפיגלט אפ וואו
+              די קהילה׳ס דיסקוסיע שטייט.
+            </p>
+          </div>
+          <div class="text-xs text-muted flex flex-wrap gap-1">
+            <span class="pill text-muted">פארגעשלאגן</span>
+            <span class="pill text-inksoft">אונטערגעזוכט</span>
+            <span class="pill text-wine">אין דיסקוסיע</span>
+            <span class="pill" style="color:#3F6B3F">האפנונגספול</span>
+            <span class="pill" style="color:#8A3A3A">נישט פאסיג</span>
+          </div>
+        </div>
+
+        <div id="destinations-grid"
+             class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- 1. Mexico City -->
+          <a href="#/d/mexico-city" class="block bg-paper border border-rule p-6 hover:border-ink transition-colors no-underline">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-heb-display text-2xl text-ink leading-tight">מעקסיקא סיטי</h3>
+                <p class="text-xs text-muted mt-1">מעקסיקא</p>
+              </div>
+              <span class="pill text-inksoft">אונטערגעזוכט</span>
+            </div>
+            <p class="text-inksoft text-sm mt-5 leading-relaxed">
+              א לאנג־באשטייענדע קהילה אין פּאלאנקא און טעקאמאטשאלקא. עטליכע
+              כוללים, שטארקע כשרות, א פולע חינוך־ליטער. שטארקער דאלאר,
+              וואקסנדיגע באזע פון רימאוט־ארבעטערס.
+            </p>
+            <p class="font-heb-display italic text-wine text-base mt-4">
+              ~55–60% ביליגערע הוצאות פון לעיקווד
+            </p>
+            <div class="rule-top mt-6 pt-4 flex items-center justify-between text-xs text-muted">
+              <span><span class="font-medium text-ink">14</span> פארפעלקער פאראינטרעסירט</span>
+              <span><span class="font-medium text-ink">23</span> פאסטן</span>
+            </div>
+          </a>
+
+          <!-- 2. Buenos Aires -->
+          <a href="#/d/buenos-aires" class="block bg-paper border border-rule p-6 hover:border-ink transition-colors no-underline">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-heb-display text-2xl text-ink leading-tight">בוענאס איירעס</h3>
+                <p class="text-xs text-muted mt-1">ארגענטינא</p>
+              </div>
+              <span class="pill text-wine">אין דיסקוסיע</span>
+            </div>
+            <p class="text-inksoft text-sm mt-5 leading-relaxed">
+              איינע פון די גרעסטע פרומע באפעלקערונגען אין לאטיין־אמעריקע. עטליכע
+              כוללים, כשרע רעסטוראנען, שולעס איבער די השקפה־ספעקטרום.
+              וואלוטע־וואקלעניש שניידט פון ביידע זייטן.
+            </p>
+            <p class="font-heb-display italic text-wine text-base mt-4">
+              ~60–65% ביליגער (פרנסה אין דאלאר)
+            </p>
+            <div class="rule-top mt-6 pt-4 flex items-center justify-between text-xs text-muted">
+              <span><span class="font-medium text-ink">9</span> פארפעלקער פאראינטרעסירט</span>
+              <span><span class="font-medium text-ink">18</span> פאסטן</span>
+            </div>
+          </a>
+
+          <!-- 3. Panama City -->
+          <a href="#/d/panama-city" class="block bg-paper border border-rule p-6 hover:border-ink transition-colors no-underline">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-heb-display text-2xl text-ink leading-tight">פאנאמא סיטי</h3>
+                <p class="text-xs text-muted mt-1">פאנאמא</p>
+              </div>
+              <span class="pill" style="color:#3F6B3F">האפנונגספול</span>
+            </div>
+            <p class="text-inksoft text-sm mt-5 leading-relaxed">
+              א קאמפאקטע, באשטייענדע ספרדישע קהילה. דאלאר־עקאנאמיע, EST צייט־זאנע,
+              קיין שפראך־בעריער פאר רימאוט־ארבעט, גלאטע באנקירונג.
+            </p>
+            <p class="font-heb-display italic text-wine text-base mt-4">
+              ~45–55% ביליגערע הוצאות
+            </p>
+            <div class="rule-top mt-6 pt-4 flex items-center justify-between text-xs text-muted">
+              <span><span class="font-medium text-ink">11</span> פארפעלקער פאראינטרעסירט</span>
+              <span><span class="font-medium text-ink">12</span> פאסטן</span>
+            </div>
+          </a>
+
+          <!-- 4. Budapest -->
+          <a href="#/d/budapest" class="block bg-paper border border-rule p-6 hover:border-ink transition-colors no-underline">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-heb-display text-2xl text-ink leading-tight">בודאפעסט</h3>
+                <p class="text-xs text-muted mt-1">אונגארן</p>
+              </div>
+              <span class="pill text-inksoft">אונטערגעזוכט</span>
+            </div>
+            <p class="text-inksoft text-sm mt-5 leading-relaxed">
+              א ווידער־אויפלעבנדע קהילה מיט חב״ד און א ישיבישע פרעזענץ. צוטריט
+              צו די EU, נידעריגע דירה־קאסטן, וואקסנדיגע ענגליש־רעדנדע באזע פון
+              רימאוט־ארבעטערס.
+            </p>
+            <p class="font-heb-display italic text-wine text-base mt-4">
+              ~55–65% ביליגערע הוצאות
+            </p>
+            <div class="rule-top mt-6 pt-4 flex items-center justify-between text-xs text-muted">
+              <span><span class="font-medium text-ink">6</span> פארפעלקער פאראינטרעסירט</span>
+              <span><span class="font-medium text-ink">9</span> פאסטן</span>
+            </div>
+          </a>
+
+          <!-- 5. Gibraltar -->
+          <a href="#/d/gibraltar" class="block bg-paper border border-rule p-6 hover:border-ink transition-colors no-underline">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-heb-display text-2xl text-ink leading-tight">דזשיבראלטאר</h3>
+                <p class="text-xs text-muted mt-1">דזשיבראלטאר</p>
+              </div>
+              <span class="pill text-muted">פארגעשלאגן</span>
+            </div>
+            <p class="text-inksoft text-sm mt-5 leading-relaxed">
+              א קליינע, ענגע, ענגליש־רעדנדע קהילה מיט אלטע ווארצלן. ערוב,
+              מקוואות, עטליכע שולן אין שפאצירן־ווייט. די הוצאות־פראגע איז נאך אפן.
+            </p>
+            <p class="font-heb-display italic text-wine text-base mt-4">
+              שפארעכץ אומקלאר &mdash; דארף צאלן
+            </p>
+            <div class="rule-top mt-6 pt-4 flex items-center justify-between text-xs text-muted">
+              <span><span class="font-medium text-ink">3</span> פארפעלקער פאראינטרעסירט</span>
+              <span><span class="font-medium text-ink">5</span> פאסטן</span>
+            </div>
+          </a>
+
+          <!-- 6. Casablanca -->
+          <a href="#/d/casablanca" class="block bg-paper border border-rule p-6 hover:border-ink transition-colors no-underline">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-heb-display text-2xl text-ink leading-tight">קאסאבלאנקא</h3>
+                <p class="text-xs text-muted mt-1">מאראקא</p>
+              </div>
+              <span class="pill text-muted">פארגעשלאגן</span>
+            </div>
+            <p class="text-inksoft text-sm mt-5 leading-relaxed">
+              היסטארישע מאַראַקאנער קהילה, פולע כשרות און מקוואות, פראנצויזיש־
+              רעדנדיג. אפענע פראגעס איבער חינוך אין ענגליש און צי אַשכּנזישע
+              פאמיליעס קענען זיך אריינקלייבן.
+            </p>
+            <p class="font-heb-display italic text-wine text-base mt-4">
+              ~60% ביליגערע הוצאות
+            </p>
+            <div class="rule-top mt-6 pt-4 flex items-center justify-between text-xs text-muted">
+              <span><span class="font-medium text-ink">4</span> פארפעלקער פאראינטרעסירט</span>
+              <span><span class="font-medium text-ink">7</span> פאסטן</span>
+            </div>
+          </a>
+
+          <!-- 7. Tzfat -->
+          <a href="#/d/tzfat" class="block bg-paper border border-rule p-6 hover:border-ink transition-colors no-underline">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-heb-display text-2xl text-ink leading-tight">צפת</h3>
+                <p class="text-xs text-muted mt-1">ארץ ישראל</p>
+              </div>
+              <span class="pill text-wine">אין דיסקוסיע</span>
+            </div>
+            <p class="text-inksoft text-sm mt-5 leading-relaxed">
+              אלטער יישוב, טיפע מסורה, נידעריגע דירה־קאסטן פאר ארץ ישראל. די
+              לוין־הפרש שלאגט אם שטארקסטן &mdash; אבער א רימאוט־פאראנט פרנסה אין
+              דאלאר דרייט אום דעם גאנצן חשבון.
+            </p>
+            <p class="font-heb-display italic text-wine text-base mt-4">
+              ~40–50% ביליגער פון לעיקווד
+            </p>
+            <div class="rule-top mt-6 pt-4 flex items-center justify-between text-xs text-muted">
+              <span><span class="font-medium text-ink">17</span> פארפעלקער פאראינטרעסירט</span>
+              <span><span class="font-medium text-ink">26</span> פאסטן</span>
+            </div>
+          </a>
+
+          <!-- 8. Arad -->
+          <a href="#/d/arad" class="block bg-paper border border-rule p-6 hover:border-ink transition-colors no-underline">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-heb-display text-2xl text-ink leading-tight">ערד</h3>
+                <p class="text-xs text-muted mt-1">ארץ ישראל</p>
+              </div>
+              <span class="pill text-inksoft">אונטערגעזוכט</span>
+            </div>
+            <p class="text-inksoft text-sm mt-5 leading-relaxed">
+              א חרדישע וואקסנדיגע שטאט מיט נייע שכונות, עטליכע כוללים, און דירות
+              פאר א פראקציע פון די מרכז־פרייזן.
+            </p>
+            <p class="font-heb-display italic text-wine text-base mt-4">
+              ~50–60% ביליגער פון לעיקווד
+            </p>
+            <div class="rule-top mt-6 pt-4 flex items-center justify-between text-xs text-muted">
+              <span><span class="font-medium text-ink">12</span> פארפעלקער פאראינטרעסירט</span>
+              <span><span class="font-medium text-ink">15</span> פאסטן</span>
+            </div>
+          </a>
+
+          <!-- 9. Johannesburg -->
+          <a href="#/d/johannesburg" class="block bg-paper border border-rule p-6 hover:border-ink transition-colors no-underline">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-heb-display text-2xl text-ink leading-tight">דזשאהאַנעסבורג</h3>
+                <p class="text-xs text-muted mt-1">דרום אפריקא</p>
+              </div>
+              <span class="pill text-muted">פארגעשלאגן</span>
+            </div>
+            <p class="text-inksoft text-sm mt-5 leading-relaxed">
+              באשטייענדע, ענגליש־רעדנדע קהילה מיט שולן, מקוואות, שולעס, און אן
+              ארבעטנדיגע ערוב איבער גלענהייזעל. וואלוטע און זיכערהייט פראגעס
+              צום אפוועגן.
+            </p>
+            <p class="font-heb-display italic text-wine text-base mt-4">
+              ~55–65% ביליגערע הוצאות
+            </p>
+            <div class="rule-top mt-6 pt-4 flex items-center justify-between text-xs text-muted">
+              <span><span class="font-medium text-ink">5</span> פארפעלקער פאראינטרעסירט</span>
+              <span><span class="font-medium text-ink">8</span> פאסטן</span>
+            </div>
+          </a>
+
+          <!-- 10. Antwerp -->
+          <a href="#/d/antwerp" class="block bg-paper border border-rule p-6 hover:border-ink transition-colors no-underline">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-heb-display text-2xl text-ink leading-tight">אנטווערפן</h3>
+                <p class="text-xs text-muted mt-1">בעלגיע</p>
+              </div>
+              <span class="pill text-wine">אין דיסקוסיע</span>
+            </div>
+            <p class="text-inksoft text-sm mt-5 leading-relaxed">
+              א הויפט־פרומער קנופ מיט יידיש־רעדנדע ישיבות און פולע אינפראסטרוקטור.
+              העכערע הוצאות־פרעמיע אקעגן אנדערע ציל־ערטער, אבער א באזונדערע
+              דיכטיגקייט פון חינוך.
+            </p>
+            <p class="font-heb-display italic text-wine text-base mt-4">
+              ~25–35% ביליגער &mdash; א פרעמיע־מקום
+            </p>
+            <div class="rule-top mt-6 pt-4 flex items-center justify-between text-xs text-muted">
+              <span><span class="font-medium text-ink">7</span> פארפעלקער פאראינטרעסירט</span>
+              <span><span class="font-medium text-ink">14</span> פאסטן</span>
+            </div>
+          </a>
+
+          <!-- 11. Propose a destination -->
+          <a href="#/propose"
+             class="block bg-paperalt/60 border border-dashed border-rule p-6 hover:border-wine hover:bg-paperalt transition-colors no-underline flex flex-col justify-center items-start min-h-[14rem]">
+            <span class="pill text-wine">פארשלאג</span>
+            <h3 class="font-heb-display text-2xl text-ink mt-4 leading-tight">
+              ווייסט איר וועגן א מקום וואס מיר פעלן?
+            </h3>
+            <p class="text-inksoft text-sm mt-3 leading-relaxed">
+              גיט צו א מקום־דאסיע. אפילו א גראבער דראַפט העלפט די נעקסטע מענטש.
+            </p>
+            <span class="text-wine text-sm mt-5">שטעלט פאר א מקום &larr;</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         LIVE DISCUSSION
+         ============================================================ -->
+    <section id="discussion" class="rule-top px-5 sm:px-8 bg-paperalt/40">
+      <div class="max-w-wide mx-auto py-20 sm:py-28">
+        <div class="flex items-end justify-between flex-wrap gap-4 mb-10">
+          <div>
+            <p class="text-xs tracking-wide text-wine mb-3">לעבעדיגע דיסקוסיע</p>
+            <h2 class="font-heb-display text-4xl sm:text-5xl text-ink leading-tight">
+              די לעצטע 5 פאסטן.
+            </h2>
+            <p class="text-inksoft mt-3 max-w-measure leading-relaxed">
+              איבער אלע מקומות. לייענט פריי. צו פאסטן, קלייבט אן איין־מאליגן
+              אנאנימן הענדל &mdash; קיין אימעיל, קיין פאסווארד.
+            </p>
+          </div>
+          <a href="#involved" class="text-sm text-wine hover:underline underline-offset-4">
+            פאסט אנאנים &larr;
+          </a>
+        </div>
+
+        <ul class="divide-y divide-rule border-t border-b border-rule">
+
+          <li class="py-5 first:pt-7">
+            <a href="#/d/mexico-city" class="block group no-underline">
+              <div class="flex items-center gap-3 text-xs">
+                <span class="pill text-ink">דאטאַ</span>
+                <span class="text-inksoft">מעקסיקא סיטי</span>
+                <span class="text-muted mr-auto">47 מינוט צוריק</span>
+              </div>
+              <h4 class="font-heb-display text-xl text-ink mt-2 leading-snug group-hover:text-wine">
+                טעקאמאטשאלקא דירה־פרייזן, מערץ 2026
+              </h4>
+              <p class="text-inksoft text-sm mt-2 leading-relaxed">
+                ארויסגעצויגן 14 ליסטינגס פון ארטיגע פרומע ווהאטסעפ גרופעס.
+                3־צימער אפארטמענטן אין שפאצירן־ווייט פון צוויי שולן גייען פאר
+                $900–$1,300 פאר א חודש. פארגלייכבארע דירות אין לעיקווד זענען
+                $2,400–$3,200.
+              </p>
+              <p class="text-xs text-muted mt-3">
+                @cheshbon-yashar &middot; פארפאלק־באטראכט
+              </p>
+            </a>
+          </li>
+
+          <li class="py-5">
+            <a href="#/d/tzfat" class="block group no-underline">
+              <div class="flex items-center gap-3 text-xs">
+                <span class="pill" style="color:#8A3A3A">שאלה</span>
+                <span class="text-inksoft">צפת</span>
+                <span class="text-muted mr-auto">2 שעה צוריק</span>
+              </div>
+              <h4 class="font-heb-display text-xl text-ink mt-2 leading-snug group-hover:text-wine">
+                מסיבתא־עלטערע אינגלעך: רעאליסטישע חינוך־אפציעס פאר אן ענגליש־רעדנדע פאמיליע?
+              </h4>
+              <p class="text-inksoft text-sm mt-2 leading-relaxed">
+                מיין עלטסטער איז 12. מיר זענען ערנסט באטראכט צפת פאר די
+                קומענדיגע 4 יאר. די חדר־סיטואַציע איז קלאר, אבער מסיבתא איז
+                וואו איך בין נישט זיכער. האב געפרעגט אונזער רב בקיצור, אבער
+                וויל הערן פון מענטשן וואס זענען אויפן ארט.
+              </p>
+              <p class="text-xs text-muted mt-3">
+                @baal-cheshbon &middot; טאטע/מאמע
+              </p>
+            </a>
+          </li>
+
+          <li class="py-5">
+            <a href="#/d/panama-city" class="block group no-underline">
+              <div class="flex items-center gap-3 text-xs">
+                <span class="pill" style="color:#3F6B3F">געשיכטע</span>
+                <span class="text-inksoft">פאנאמא סיטי</span>
+                <span class="text-muted mr-auto">4 שעה צוריק</span>
+              </div>
+              <h4 class="font-heb-display text-xl text-ink mt-2 leading-snug group-hover:text-wine">
+                צוויי יאר אין פונטא פאסיפיקא &mdash; וואס מיר וואלטן געוואלט פריער וויסן.
+              </h4>
+              <p class="text-inksoft text-sm mt-2 leading-relaxed">
+                מיין פרוי ארבעט רימאוט פאר א יו.עס. פירמע, איך בין אין דעם
+                ספרדישן כולל דריי סדרים. די נעטא־שפאר־ראַטע איז ארום 38% פון
+                די פאמיליע־אינקאם. די אמתע איבערראשונג איז געווען וויפיל די
+                קהילה האט אונז ארומגענומען.
+              </p>
+              <p class="text-xs text-muted mt-3">
+                @yungerman-22 &middot; כולל־פארפאלק &middot; פון אויפן ארט
+              </p>
+            </a>
+          </li>
+
+          <li class="py-5">
+            <a href="#/d/antwerp" class="block group no-underline">
+              <div class="flex items-center gap-3 text-xs">
+                <span class="pill text-wine">קריטיק</span>
+                <span class="text-inksoft">אנטווערפן</span>
+                <span class="text-muted mr-auto">8 שעה צוריק</span>
+              </div>
+              <h4 class="font-heb-display text-xl text-ink mt-2 leading-snug group-hover:text-wine">
+                אנטווערפן געהערט נישט אויף די שפאר־רשימה.
+              </h4>
+              <p class="text-inksoft text-sm mt-2 leading-relaxed">
+                ליב די קהילה, אבער אויף די הוצאות־פראגע איז דער חילוק צו
+                לעיקווד קליין נאכ׳ן באטראכטן שולגעלט און טראנספארט. געהערט
+                אלס א חינוך־מקום, נישט אלס א שפאר־מקום.
+              </p>
+              <p class="text-xs text-muted mt-3">
+                @mareh-makom &middot; באטראכטער
+              </p>
+            </a>
+          </li>
+
+          <li class="py-5 last:pb-7">
+            <a href="#/d/arad" class="block group no-underline">
+              <div class="flex items-center gap-3 text-xs">
+                <span class="pill text-inksoft">פארשלאג</span>
+                <span class="text-inksoft">ערד</span>
+                <span class="text-muted mr-auto">12 שעה צוריק</span>
+              </div>
+              <h4 class="font-heb-display text-xl text-ink mt-2 leading-snug group-hover:text-wine">
+                גרעין־פארשלאג: 8 חתנים/כלות פאר אלול 2026
+              </h4>
+              <p class="text-inksoft text-sm mt-2 leading-relaxed">
+                זעקס פארפעלקער האבן שוין געהאט וועד־מיטינגן מיט א ראש כולל
+                גרייט אריינצונעמען די גאנצע גרופע. זוכן צוויי מער. פאסט דא
+                אין פאל עפעס איינער איז עיון׳דיג דעם.
+              </p>
+              <p class="text-xs text-muted mt-3">
+                @rosh-garin &middot; עסקן
+              </p>
+            </a>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         GET INVOLVED
+         ============================================================ -->
+    <section id="involved" class="rule-top px-5 sm:px-8">
+      <div class="max-w-wide mx-auto py-20 sm:py-28">
+        <p class="text-xs tracking-wide text-wine mb-3">באטייליגט זיך</p>
+        <h2 class="font-heb-display text-4xl sm:text-5xl text-ink leading-tight">
+          דריי וועגן אריין. איין קליק נאכדעם.
+        </h2>
+
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <div class="border border-rule p-7 bg-paper">
+            <span class="pill text-inksoft">פאסט</span>
+            <h3 class="font-heb-display text-2xl text-ink mt-4 leading-tight">
+              פאסט אנאנים
+            </h3>
+            <p class="text-inksoft text-sm mt-3 leading-relaxed">
+              קלייבט אן הענדל איין מאל. נאכדעם איז עס איין קליק צו טיילן זיך
+              א קריטיק, א פראגע, א שטיק דאטא, אדער א שאלה.
+            </p>
+            <button class="mt-6 inline-flex items-center gap-2 text-sm text-wine hover:underline underline-offset-4">
+              באשטעלט מיין הענדל &larr;
+            </button>
+          </div>
+
+          <div class="border border-rule p-7 bg-paper">
+            <span class="pill text-wine">אנמעלדן</span>
+            <h3 class="font-heb-display text-2xl text-ink mt-4 leading-tight">
+              איך וואלט באטראכט צו גיין
+            </h3>
+            <p class="text-inksoft text-sm mt-3 leading-relaxed">
+              איין קורצע פארעם: וועלכע מקום׳עס, וועלכע סטאדיע פון לעבן,
+              אנאנימער הענדל, און (אפציאנעל) וואס דארף זיין אמת אז איר
+              זאלט פאקטיש גיין.
+            </p>
+            <button class="mt-6 inline-flex items-center gap-2 text-sm text-wine hover:underline underline-offset-4">
+              צוגעבן מיין אינטערעס &larr;
+            </button>
+          </div>
+
+          <div class="border border-rule p-7 bg-paper">
+            <span class="pill" style="color:#3F6B3F">ארטיג</span>
+            <h3 class="font-heb-display text-2xl text-ink mt-4 leading-tight">
+              איך בין אויפן ארט
+            </h3>
+            <p class="text-inksoft text-sm mt-3 leading-relaxed">
+              ארטיגע מענטשן קענען בעטן א <em>פון אויפן ארט</em> סימן פאר א
+              מקום. באוויזן דורך אן עסקן ווען מיר זענען לויפנדיג.
+            </p>
+            <button class="mt-6 inline-flex items-center gap-2 text-sm text-wine hover:underline underline-offset-4">
+              בעטן אן ארט־סימן &larr;
+            </button>
+          </div>
+        </div>
+
+        <p class="text-xs text-muted mt-10 max-w-measure leading-relaxed">
+          לייענען איז גאנץ אפן און פאדערט נישט קיין הענדל. פאסטן שפייכלט נאר
+          א הענדל וואס איר קלייבט אויס, אין אייער ברווזער׳ס localStorage.
+          קיין אימעיל, קיין פאסווארד, קיין אקאונט.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="rule-top px-5 sm:px-8 bg-paperalt/40">
+    <div class="max-w-wide mx-auto py-10 text-sm text-muted leading-relaxed">
+      <p class="font-heb-display italic text-base text-inksoft">
+        געבויט פון די קהילה, פאר די קהילה.
+      </p>
+      <p class="mt-3 max-w-measure">
+        נישט פארבונדן מיט קיין ארגאניזאציע. נישט קיין פינאנציעלע אדער
+        הלכה׳דיגע עצה. רעדט מיט אייער רב.
+      </p>
+      <p class="mt-3 text-xs">
+        &copy; 2026 די פיאניר פראיעקט &middot; אנאנים &middot; אפן
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
