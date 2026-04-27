@@ -17,6 +17,20 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="data.js"></script>
   <script>
+    // Keep the current hash on language switch (e.g. #/d/mexico-city
+    // round-trips between yi.html and index.html).
+    (function () {
+      function update() {
+        const hash = window.location.hash || '';
+        document.querySelectorAll('a[data-lang-toggle]').forEach(a => {
+          a.href = a.dataset.langToggle + hash;
+        });
+      }
+      window.addEventListener('hashchange', update);
+      document.addEventListener('DOMContentLoaded', update);
+    })();
+  </script>
+  <script>
     tailwind.config = {
       theme: {
         extend: {
@@ -87,7 +101,7 @@
         <a href="#destinations" class="hover:text-wine">מקומות</a>
         <a href="#discussion"   class="hover:text-wine">דיסקוסיע</a>
         <a href="#involved"     class="hover:text-wine">באטייליגן זיך</a>
-        <a href="index.html"
+        <a href="index.html" data-lang-toggle="index.html"
            class="text-xs uppercase tracking-widest text-muted hover:text-wine border-r border-rule pr-5"
            lang="en" dir="ltr"
            style="font-family: Inter, system-ui, -apple-system, sans-serif;">English</a>
