@@ -14,6 +14,8 @@
     rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="data.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -692,21 +694,103 @@
     </div><!-- /landing view -->
 
     <!-- ============================================================
-         DESTINATION VIEW (filled in Steps Y8–Y10)
+         DESTINATION VIEW
          ============================================================ -->
     <div data-view="destination" class="hidden">
+
+      <!-- Crumb -->
       <section class="px-5 sm:px-8">
         <div class="max-w-wide mx-auto pt-8 text-sm">
           <a href="#/" class="text-muted hover:text-wine">&rarr; אלע מקומות</a>
         </div>
       </section>
 
-      <section id="dv-shell" class="px-5 sm:px-8">
-        <div class="max-w-wide mx-auto py-12">
-          <p class="text-muted italic">לאדנדיג&hellip;</p>
+      <!-- Header -->
+      <section class="px-5 sm:px-8">
+        <div class="max-w-wide mx-auto pt-8 pb-10">
+          <p id="dv-country" class="text-xs tracking-wide text-wine mb-3"></p>
+          <div class="flex items-end flex-wrap gap-x-6 gap-y-3">
+            <h1 id="dv-name" class="font-heb-display text-5xl sm:text-6xl text-ink leading-[1.15]"></h1>
+            <span id="dv-status" class="pill"></span>
+          </div>
+          <p id="dv-pitch" class="mt-5 text-inksoft max-w-3xl leading-relaxed"></p>
+
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-rule pt-6">
+            <div>
+              <p class="text-xs tracking-wide text-muted">פארפעלקער פאראינטרעסירט</p>
+              <p id="dv-interest" class="font-heb-display text-3xl text-ink mt-1"></p>
+            </div>
+            <div>
+              <p class="text-xs tracking-wide text-muted">מעגלעכקייט־סקאָר</p>
+              <p id="dv-feasibility" class="font-heb-display text-3xl text-ink mt-1"></p>
+              <p id="dv-feasibility-note" class="text-xs text-muted mt-1"></p>
+            </div>
+            <div>
+              <p class="text-xs tracking-wide text-muted">געשאצטע שפארעכץ</p>
+              <p id="dv-savings" class="font-heb-display text-2xl text-wine mt-1 italic leading-tight"></p>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <button id="dv-interest-btn"
+              class="bg-ink text-paper px-5 py-2.5 text-sm hover:bg-wine transition-colors">
+              איך וואלט באטראכט דעם מקום
+            </button>
+            <button id="dv-post-btn"
+              class="border border-rule px-5 py-2.5 text-sm text-inksoft hover:border-ink">
+              פאסט אין דעם פעדים
+            </button>
+            <button id="dv-ground-btn"
+              class="border border-rule px-5 py-2.5 text-sm text-inksoft hover:border-ink">
+              בעט אַן ״פון אויפן ארט״ סימן
+            </button>
+          </div>
         </div>
       </section>
-    </div>
+
+      <!-- Body: dossier (right in RTL) + discussion (left in RTL) -->
+      <section class="rule-top px-5 sm:px-8">
+        <div class="max-w-wide mx-auto py-12 grid grid-cols-1 lg:grid-cols-5 gap-12">
+
+          <!-- Dossier — first in DOM, right in RTL -->
+          <div class="lg:col-span-3">
+            <div class="flex items-baseline justify-between mb-6">
+              <h2 class="font-heb-display text-3xl text-ink">דאסיע</h2>
+              <span class="text-xs text-muted">רעדאקטירבאר דורך יעדערן &middot; רעדאקציע־געשיכטע ווערט אויפגעהיטן</span>
+            </div>
+            <dl id="dv-fields" class="divide-y divide-rule border-t border-b border-rule">
+              <!-- field rows rendered by JS -->
+            </dl>
+
+            <p class="text-xs text-muted mt-5 leading-relaxed max-w-measure">
+              ליידיגע אדער דינע איינטראגן אונטן מיינען די קהילה האט זיך נאך
+              נישט אריינגעמישט. אויב איר ווייסט די שטאט, ביטע פיל אויס וואס
+              איר ווייסט &mdash; אפילו גראבע נאטיצן ברענגען די חשבון אַ שטיק ווייטער.
+            </p>
+          </div>
+
+          <!-- Discussion column — second in DOM, left in RTL. Filled in Y10. -->
+          <div class="lg:col-span-2">
+            <div class="flex items-baseline justify-between mb-6">
+              <h2 class="font-heb-display text-3xl text-ink">דיסקוסיע</h2>
+              <span id="dv-post-count" class="text-xs text-muted"></span>
+            </div>
+            <div id="dv-threads-shell">
+              <p class="text-muted italic text-sm">פעדים קומען אין דעם נעקסטן שריט.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Infrastructure directory — filled in Y9 -->
+      <section id="dv-infra-section" class="rule-top px-5 sm:px-8 bg-paperalt/40 hidden">
+        <div class="max-w-wide mx-auto py-16">
+          <p class="text-muted italic text-sm">כשרות־אינפראסטרוקטור קומט אין שריט Y9.</p>
+        </div>
+      </section>
+
+    </div><!-- /destination view -->
 
   </main>
 
