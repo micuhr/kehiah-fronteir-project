@@ -96,6 +96,11 @@
   <main id="app">
 
     <!-- ============================================================
+         LANDING VIEW
+         ============================================================ -->
+    <div data-view="landing">
+
+    <!-- ============================================================
          HERO
          ============================================================ -->
     <section id="hero" class="px-5 sm:px-8">
@@ -684,6 +689,25 @@
       </div>
     </section>
 
+    </div><!-- /landing view -->
+
+    <!-- ============================================================
+         DESTINATION VIEW (filled in Steps Y8–Y10)
+         ============================================================ -->
+    <div data-view="destination" class="hidden">
+      <section class="px-5 sm:px-8">
+        <div class="max-w-wide mx-auto pt-8 text-sm">
+          <a href="#/" class="text-muted hover:text-wine">&rarr; אלע מקומות</a>
+        </div>
+      </section>
+
+      <section id="dv-shell" class="px-5 sm:px-8">
+        <div class="max-w-wide mx-auto py-12">
+          <p class="text-muted italic">לאדנדיג&hellip;</p>
+        </div>
+      </section>
+    </div>
+
   </main>
 
   <!-- Footer -->
@@ -701,6 +725,48 @@
       </p>
     </div>
   </footer>
+
+  <script>
+    // -----------------------------------------------------------
+    // Hash router (Y7). Switches between landing and destination
+    // views. Destination view content is filled in Steps Y8–Y10.
+    // -----------------------------------------------------------
+    function parseHash() {
+      const h = window.location.hash || '#/';
+      if (h === '#/' || h === '' || h === '#') return { route: 'landing' };
+      const m = h.match(/^#\/d\/([a-z0-9-]+)/);
+      if (m) return { route: 'destination', slug: m[1] };
+      if (h.startsWith('#/propose')) return { route: 'propose' };
+      return { route: 'landing' };
+    }
+
+    function showView(name) {
+      document.querySelectorAll('[data-view]').forEach(el => {
+        el.classList.toggle('hidden', el.dataset.view !== name);
+      });
+    }
+
+    function handleRoute() {
+      const r = parseHash();
+      if (r.route === 'destination') {
+        showView('destination');
+        if (typeof renderDestinationView === 'function') {
+          renderDestinationView(r.slug);
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      } else if (r.route === 'propose') {
+        showView('landing');
+        alert('מקום־פארשלאג פארעם קומט אין א נעקסטן שריט.');
+        history.replaceState(null, '', '#/');
+      } else {
+        showView('landing');
+        document.title = "די פיאניר פראיעקט — לאמיר עס צוזאמען ארויסטרעפן";
+      }
+    }
+
+    window.addEventListener('hashchange', handleRoute);
+    document.addEventListener('DOMContentLoaded', handleRoute);
+  </script>
 
 </body>
 </html>
