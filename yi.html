@@ -769,24 +769,53 @@
             </p>
           </div>
 
-          <!-- Discussion column — second in DOM, left in RTL. Filled in Y10. -->
+          <!-- Discussion column — second in DOM, left in RTL. -->
           <div class="lg:col-span-2">
             <div class="flex items-baseline justify-between mb-6">
               <h2 class="font-heb-display text-3xl text-ink">דיסקוסיע</h2>
               <span id="dv-post-count" class="text-xs text-muted"></span>
             </div>
-            <div id="dv-threads-shell">
-              <p class="text-muted italic text-sm">פעדים קומען אין דעם נעקסטן שריט.</p>
+
+            <div class="flex flex-wrap gap-2 mb-6 text-xs">
+              <button data-filter="ALL"      class="dv-filter pill text-ink border-ink">אלע</button>
+              <button data-filter="PROPOSAL" class="dv-filter pill text-inksoft">פארשלאג</button>
+              <button data-filter="CRITIQUE" class="dv-filter pill text-wine">קריטיק</button>
+              <button data-filter="QUESTION" class="dv-filter pill text-muted">פראגע</button>
+              <button data-filter="STORY"    class="dv-filter pill" style="color:#3F6B3F">געשיכטע</button>
+              <button data-filter="DATA"     class="dv-filter pill text-ink">דאטא</button>
+              <button data-filter="SHAYLA"   class="dv-filter pill" style="color:#8A3A3A">שאלה</button>
             </div>
+
+            <ul id="dv-threads" class="space-y-5">
+              <!-- threads rendered by JS -->
+            </ul>
           </div>
 
         </div>
       </section>
 
-      <!-- Infrastructure directory — filled in Y9 -->
-      <section id="dv-infra-section" class="rule-top px-5 sm:px-8 bg-paperalt/40 hidden">
+      <!-- Infrastructure directory -->
+      <section class="rule-top px-5 sm:px-8 bg-paperalt/40">
         <div class="max-w-wide mx-auto py-16">
-          <p class="text-muted italic text-sm">כשרות־אינפראסטרוקטור קומט אין שריט Y9.</p>
+          <div class="flex items-end justify-between flex-wrap gap-3 mb-8">
+            <div>
+              <p class="text-xs tracking-wide text-wine mb-3">כשרות־אינפראסטרוקטור</p>
+              <h2 class="font-heb-display text-4xl text-ink leading-tight">וואס איז דא אויפן ארט.</h2>
+              <p class="text-inksoft mt-3 max-w-measure leading-relaxed">
+                א קהילה־רעדאקטירטער פאַרצייכעניש. יעדער מיט א הענדל קען צולייגן
+                אדער פאררעכטן אן איינטראג. די 1&ndash;5 אינפראסטרוקטור־סקאָר
+                אויבן ווערט אויסגערעכנט פון דעם וואס איז דא.
+              </p>
+            </div>
+            <button id="dv-infra-add"
+              class="border border-rule px-4 py-2 text-sm text-inksoft hover:border-ink">
+              + צולייגן אן איינטראג
+            </button>
+          </div>
+
+          <div id="dv-infra" class="space-y-3">
+            <!-- collapsed category sections rendered by JS -->
+          </div>
         </div>
       </section>
 
@@ -812,8 +841,177 @@
 
   <script>
     // -----------------------------------------------------------
+    // Yiddish destination-detail render. Reads canonical data from
+    // window.PIONEER_SEED (English) and overlays Yiddish translations
+    // from window.PIONEER_SEED.yi. SEED_THREADS / SEED_FIELDS still
+    // live in the English page; on the Yiddish page each destination
+    // shows the empty 'community input needed' state until those are
+    // localized. Posts written through the Supabase wiring will appear
+    // here in whatever language they were submitted.
+    // -----------------------------------------------------------
+    const YI_FEASIBILITY = {
+      'mexico-city':   { score: '8.2 / 10', note: 'שטארקע אינפראסטרוקטור + שפארעכץ; חינוך אין ענגליש איז אפן' },
+      'buenos-aires':  { score: '7.4 / 10', note: 'וואלוטע־וואקלעניש איז דער הויפט אויסנאם' },
+      'panama-city':   { score: '8.5 / 10', note: 'דאלאר + רימאוט־ארבעט פאסט זייער הויך' },
+      'budapest':      { score: '6.0 / 10', note: 'ווידער־אויפלעבנדע קהילה — דארף מער דאַטאַ' },
+      'gibraltar':     { score: '5.5 / 10', note: 'שטארקע קהילה; הוצאות־פראגע אפן' },
+      'casablanca':    { score: '5.8 / 10', note: 'היסטארישע קהילה; אריינקלייבונג אפן' },
+      'tzfat':         { score: '7.6 / 10', note: 'מסיבתא־עלטערע אינגלעך איז דער קלעם־פונקט' },
+      'arad':          { score: '7.2 / 10', note: 'אן ארבעטנדיגער גרעין שוין אונטערוועגנס' },
+      'johannesburg':  { score: '6.8 / 10', note: 'ענגליש + אינפראסטרוקטור שטארק; זיכערהייט צום אפוועגן' },
+      'antwerp':       { score: '6.3 / 10', note: 'פרעמיע־מקום; חינוך־געטריבענער פאל' }
+    };
+
+    const YI_INFRA_LABELS = {
+      shul:    'שולן',
+      kashrus: 'כשרות',
+      mikvah:  'מקוואות',
+      food:    'כשר עסן',
+      chinuch: 'חינוך / שולעס',
+      eruv:    'ערוב',
+      kollel:  'כוללים און בתי מדרשים',
+      other:   'אנדערע'
+    };
+    const YI_INFRA_ORDER = ['shul', 'kashrus', 'mikvah', 'food', 'chinuch', 'eruv', 'kollel', 'other'];
+
+    function statusColorClass(status) {
+      switch (status) {
+        case 'PROPOSED':       return 'text-muted';
+        case 'INVESTIGATING':  return 'text-inksoft';
+        case 'DEBATED':        return 'text-wine';
+        case 'PROMISING':      return 'text-[#3F6B3F]';
+        case 'NOT VIABLE':     return 'text-[#8A3A3A]';
+        default:               return 'text-muted';
+      }
+    }
+
+    function renderDestinationView(slug) {
+      const SEED = window.PIONEER_SEED || {};
+      const list = SEED.destinations || [];
+      const d = list.find(x => x.slug === slug);
+      const overlay = ((SEED.yi && SEED.yi.destinations) || {})[slug] || {};
+
+      if (!d) {
+        document.getElementById('dv-name').textContent = 'מקום נישט געפונען';
+        document.getElementById('dv-country').textContent = '';
+        document.getElementById('dv-status').textContent = '';
+        document.getElementById('dv-pitch').textContent =
+          'איר זוכט נאך א מקום וואס מיר האבן נאך נישט. גייט צוריק צו די רשימה אדער שטעלט עס פאר.';
+        return;
+      }
+
+      document.getElementById('dv-name').textContent    = overlay.name    || d.name;
+      document.getElementById('dv-country').textContent = overlay.country || d.country;
+      const statusEl = document.getElementById('dv-status');
+      const statusLabel = (SEED.yi && SEED.yi.statusLabels && SEED.yi.statusLabels[d.status]) || d.status;
+      statusEl.textContent = statusLabel;
+      statusEl.className = 'pill ' + statusColorClass(d.status);
+      document.getElementById('dv-pitch').textContent    = overlay.pitch        || d.pitch || '';
+      document.getElementById('dv-savings').textContent  = overlay.savings_text || d.savings_text || '';
+      document.getElementById('dv-interest').textContent = d.interest;
+
+      const meta = YI_FEASIBILITY[slug] || { score: '—', note: 'עס פעלן נאך גענוג קהילה־איינטראגן' };
+      document.getElementById('dv-feasibility').textContent      = meta.score;
+      document.getElementById('dv-feasibility-note').textContent = meta.note;
+
+      renderYiFields(slug);
+      renderYiThreads(slug);
+      renderYiInfra(slug);
+
+      document.title = (overlay.name || d.name) + ' — די פיאניר פראיעקט';
+    }
+
+    function renderYiFields(slug) {
+      const dl = document.getElementById('dv-fields');
+      const defs = ((window.PIONEER_SEED || {}).yi || {}).fieldDefs || [];
+      dl.innerHTML = '';
+      defs.forEach(def => {
+        const row = document.createElement('div');
+        row.className = 'py-4 grid grid-cols-1 sm:grid-cols-3 gap-3';
+        const dt = document.createElement('dt');
+        dt.className = 'text-xs tracking-wide text-muted sm:pt-0.5';
+        dt.textContent = def.label;
+        const dd = document.createElement('dd');
+        dd.className = 'sm:col-span-2 flex items-start justify-between gap-4';
+        const vSpan = document.createElement('span');
+        vSpan.className = 'text-muted italic leading-relaxed';
+        vSpan.textContent = 'קהילה־ארייניינטראג נויטיג.';
+        const editBtn = document.createElement('button');
+        editBtn.className = 'text-xs text-wine hover:underline whitespace-nowrap';
+        editBtn.textContent = 'צולייגן';
+        dd.appendChild(vSpan);
+        dd.appendChild(editBtn);
+        row.appendChild(dt);
+        row.appendChild(dd);
+        dl.appendChild(row);
+      });
+    }
+
+    function renderYiThreads(slug) {
+      const list = document.getElementById('dv-threads');
+      const countEl = document.getElementById('dv-post-count');
+      list.innerHTML = '';
+      countEl.textContent = '0 פאסטן';
+      const empty = document.createElement('li');
+      empty.className = 'border border-dashed border-rule p-6 text-sm text-muted leading-relaxed';
+      empty.textContent =
+        'נאך קיין פאסטן אויפן יידישן צד. זייט דער ערשטער — שטעלט א פראגע, ' +
+        'טיילט דאטא, אדער עפנט א קריטיק.';
+      list.appendChild(empty);
+    }
+
+    function renderYiInfra(slug) {
+      const root = document.getElementById('dv-infra');
+      root.innerHTML = '';
+      YI_INFRA_ORDER.forEach(cat => {
+        const details = document.createElement('details');
+        details.className = 'border border-rule bg-paper';
+        const summary = document.createElement('summary');
+        summary.className = 'cursor-pointer px-5 py-3 flex items-center justify-between';
+        summary.innerHTML =
+          '<span class="font-heb-display text-lg text-ink">' + YI_INFRA_LABELS[cat] + '</span>' +
+          '<span class="text-xs text-muted">0 איינטראגן</span>';
+        details.appendChild(summary);
+
+        const inner = document.createElement('div');
+        inner.className = 'border-t border-rule px-5 py-4';
+        inner.innerHTML =
+          '<p class="text-sm text-muted italic leading-relaxed">' +
+            'נאך קיין איינטראגן &mdash; אויב איר ווייסט די שטאט, ביטע צולייגן וואס עס איז דא.' +
+          '</p>' +
+          '<button class="mt-3 text-xs text-wine hover:underline" data-add-cat="' + cat + '">' +
+            '+ צולייגן אן איינטראג' +
+          '</button>';
+        details.appendChild(inner);
+        root.appendChild(details);
+      });
+    }
+
+    // Filter buttons in destination view
+    function bindYiThreadFilters() {
+      document.querySelectorAll('.dv-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          document.querySelectorAll('.dv-filter').forEach(b => b.classList.remove('border-ink', 'text-ink'));
+          btn.classList.add('border-ink', 'text-ink');
+          document.querySelectorAll('#dv-threads > li').forEach(li => {
+            if (filter === 'ALL' || li.dataset.type === filter) {
+              li.classList.remove('hidden');
+            } else {
+              li.classList.add('hidden');
+            }
+          });
+        });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', bindYiThreadFilters);
+  </script>
+
+  <script>
+    // -----------------------------------------------------------
     // Hash router (Y7). Switches between landing and destination
-    // views. Destination view content is filled in Steps Y8–Y10.
+    // views.
     // -----------------------------------------------------------
     function parseHash() {
       const h = window.location.hash || '#/';
