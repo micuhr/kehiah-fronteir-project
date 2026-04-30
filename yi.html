@@ -938,6 +938,7 @@
       renderYiInfra(slug);
 
       document.title = (overlay.name || d.name) + ' — די פיאניר פראיעקט';
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     function renderYiFields(slug) {
@@ -1023,8 +1024,6 @@
         });
       });
     }
-
-    document.addEventListener('DOMContentLoaded', bindYiThreadFilters);
   </script>
 
   <script>
@@ -1058,7 +1057,6 @@
       if (r.route === 'destination') {
         showView('destination');
         renderDestinationView(r.slug);
-        window.scrollTo(0, 0);
       } else if (r.route === 'propose') {
         showView('landing');
         alert('מקום־פארשלאג פארעם קומט אין א נעקסטן שריט.');
@@ -1070,11 +1068,20 @@
     }
 
     window.addEventListener('hashchange', handleRoute);
-    document.addEventListener('DOMContentLoaded', handleRoute);
-    // If both scripts have already executed by the time we register
-    // (end-of-body scripts are run before DOMContentLoaded fires, but
-    // be defensive in case of a deferred-script race), run once now.
-    if (document.readyState !== 'loading') handleRoute();
+
+    // Single DOMContentLoaded handler — same pattern as index.html. Binds
+    // the filter pills, then dispatches the initial route. If DCL has
+    // already fired by the time this script runs (deferred-script race),
+    // run init() immediately.
+    function init() {
+      bindYiThreadFilters();
+      handleRoute();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
   </script>
 
 </body>
