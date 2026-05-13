@@ -1,0 +1,1364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Works · pair up — local AI builders</title>
+<meta name="description" content="A simple board for local AI builders to pair up. Got a project that needs help shipping? Got skills sitting idle? Post it." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+
+<style>
+  /* ─────────────────────────────────────────────────────────────
+     WORKS · pairing board for AI builders
+     Editorial / zine — cream paper, deep ink, ember accent
+     ───────────────────────────────────────────────────────────── */
+  :root {
+    --paper: #f1ebdc;
+    --paper-2: #e6dec9;
+    --ink: #14110d;
+    --ink-soft: #2a2520;
+    --muted: #5a5346;
+    --rule: #1c1812;
+    --accent: #ff4d1f;
+    --accent-ink: #14110d;
+    --halo: rgba(255, 77, 31, 0.18);
+
+    --display: "Instrument Serif", "Times New Roman", serif;
+    --sans: "Geist", "Inter Tight", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+
+    --r-1: 4px;
+    --r-2: 8px;
+    --r-3: 16px;
+    --r-4: 24px;
+    --r-5: 40px;
+    --r-6: 72px;
+    --r-7: 120px;
+
+    --hair: 1px solid var(--rule);
+    --thick: 2px solid var(--rule);
+    --maxw: 1240px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-feature-settings: "ss01", "ss02", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-image: radial-gradient(rgba(20, 17, 13, 0.05) 1px, transparent 1px);
+    background-size: 4px 4px;
+    background-position: 0 0;
+  }
+
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+
+  /* ─── Top tape strip ───────────────────────────────────────── */
+  .tape {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--ink);
+    color: var(--paper);
+    border-bottom: var(--thick);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .tape-inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 10px 28px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .tape-track {
+    display: inline-flex;
+    gap: 28px;
+    animation: marquee 38s linear infinite;
+    will-change: transform;
+  }
+  .tape-track > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .tape-track > span::after {
+    content: "✦";
+    color: var(--accent);
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ─── Page chrome ──────────────────────────────────────────── */
+  .shell {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 28px;
+    position: relative;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 22px 0 14px;
+    border-bottom: var(--hair);
+  }
+  .brand {
+    font-family: var(--display);
+    font-size: 28px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .brand .mark {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    background: var(--accent);
+    transform: translateY(2px) rotate(45deg);
+  }
+  .brand .vol {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-left: 8px;
+  }
+  .topbar nav {
+    display: flex;
+    gap: 22px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .topbar nav a {
+    color: inherit;
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 3px;
+  }
+  .topbar nav a::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 100%;
+    bottom: 0;
+    height: 1px;
+    background: var(--accent);
+    transition: right 240ms ease;
+  }
+  .topbar nav a:hover { color: var(--ink); }
+  .topbar nav a:hover::after { right: 0; }
+  .topbar .stamp {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ─── Hero ────────────────────────────────────────────────── */
+  .hero {
+    padding: var(--r-6) 0 var(--r-5);
+    position: relative;
+  }
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px 6px 10px;
+    background: var(--paper-2);
+    border: var(--hair);
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .live-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--halo);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 var(--halo); }
+    50% { box-shadow: 0 0 0 6px transparent; }
+  }
+
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(56px, 11vw, 168px);
+    line-height: 0.88;
+    letter-spacing: -0.025em;
+    margin: 24px 0 8px;
+    max-width: 14ch;
+  }
+  .hero h1 .it {
+    font-style: italic;
+    position: relative;
+    color: var(--ink);
+  }
+  .hero h1 .underlined {
+    position: relative;
+    display: inline-block;
+    font-style: italic;
+  }
+  .hero h1 .underlined::after {
+    content: "";
+    position: absolute;
+    left: -1%; right: -1%;
+    bottom: 4%;
+    height: 8px;
+    background: var(--accent);
+    transform-origin: left;
+    animation: scrawl 700ms cubic-bezier(.7,.1,.2,1) 350ms both;
+    z-index: -1;
+  }
+  @keyframes scrawl {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+
+  .hero .lede {
+    font-size: 19px;
+    line-height: 1.45;
+    max-width: 60ch;
+    color: var(--ink-soft);
+    margin: 28px 0 36px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .btn-big {
+    appearance: none;
+    border: var(--thick);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 17px;
+    padding: 16px 26px;
+    cursor: pointer;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    transition: transform 160ms ease, background 160ms ease, color 160ms ease;
+  }
+  .btn-big .num {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    border-right: var(--hair);
+    padding-right: 14px;
+    text-transform: uppercase;
+  }
+  .btn-big .arrow {
+    display: inline-block;
+    transition: transform 200ms ease;
+  }
+  .btn-big:hover {
+    background: var(--ink);
+    color: var(--paper);
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 0 var(--accent);
+  }
+  .btn-big:hover .num { color: var(--paper); border-color: var(--paper); }
+  .btn-big:hover .arrow { transform: translateX(4px); }
+  .btn-big.is-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--rule);
+  }
+  .btn-big.is-primary:hover {
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: 4px 4px 0 0 var(--accent);
+  }
+  .btn-big.is-primary .num { color: var(--ink); }
+
+  .hero .corner {
+    position: absolute;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .hero .corner.tr { top: 36px; right: 0; text-align: right; }
+  .hero .corner.tr .big {
+    display: block;
+    font-family: var(--display);
+    font-size: 56px;
+    font-style: italic;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .hero .corner.tr .dot { color: var(--accent); }
+
+  /* ─── Section ─────────────────────────────────────────────── */
+  .section {
+    padding: var(--r-6) 0;
+    border-top: var(--thick);
+    position: relative;
+  }
+  .section-head {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 32px;
+    align-items: end;
+    margin-bottom: 40px;
+  }
+  .section-head .kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .section-head h2 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(40px, 6vw, 84px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin: 0;
+    max-width: 16ch;
+  }
+  .section-head h2 .it { font-style: italic; }
+
+  /* ─── Form ───────────────────────────────────────────────── */
+  .form-wrap {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 56px;
+    align-items: start;
+  }
+  @media (max-width: 980px) {
+    .form-wrap { grid-template-columns: 1fr; }
+    .section-head { grid-template-columns: 1fr; }
+    .hero .corner.tr { display: none; }
+  }
+
+  .modeswitch {
+    display: inline-flex;
+    border: var(--thick);
+    background: var(--paper);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    position: relative;
+    margin-bottom: 28px;
+  }
+  .modeswitch button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    padding: 12px 22px;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+    transition: color 180ms ease;
+    font-family: inherit;
+    font-size: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+  }
+  .modeswitch button + button { border-left: var(--hair); }
+  .modeswitch button.active { color: var(--accent-ink); }
+  .modeswitch .glide {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 0;
+    width: 50%;
+    background: var(--accent);
+    transition: transform 320ms cubic-bezier(.7,.1,.2,1);
+    z-index: 1;
+  }
+
+  .form-card {
+    border: var(--thick);
+    background: var(--paper);
+    padding: 36px;
+    position: relative;
+    box-shadow: 8px 8px 0 0 var(--ink);
+  }
+  .form-card::before {
+    content: "FORM / 01";
+    position: absolute;
+    top: -1px; right: -1px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    padding: 6px 12px;
+    text-transform: uppercase;
+  }
+
+  .field {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 18px;
+    padding: 22px 0;
+    border-top: var(--hair);
+  }
+  .field:first-of-type { border-top: 0; padding-top: 4px; }
+  .field .num {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    padding-top: 8px;
+    text-transform: uppercase;
+  }
+  .field label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .field label .hint {
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--muted);
+    font-size: 12px;
+    margin-left: 8px;
+  }
+
+  .input, .textarea {
+    width: 100%;
+    appearance: none;
+    border: 0;
+    border-bottom: var(--hair);
+    background: transparent;
+    font-family: var(--sans);
+    font-size: 22px;
+    color: var(--ink);
+    padding: 6px 0 12px;
+    outline: none;
+    transition: border-color 200ms ease;
+  }
+  .input::placeholder, .textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.55;
+    font-style: italic;
+    font-family: var(--display);
+    font-size: 24px;
+  }
+  .input:focus, .textarea:focus {
+    border-bottom: 2px solid var(--accent);
+  }
+  .textarea {
+    resize: none;
+    min-height: 96px;
+    font-size: 18px;
+    line-height: 1.4;
+    padding-top: 4px;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .chip {
+    appearance: none;
+    border: var(--hair);
+    background: var(--paper-2);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 9px 14px;
+    cursor: pointer;
+    transition: transform 160ms ease, background 160ms ease, color 160ms ease, border-color 160ms ease;
+    position: relative;
+  }
+  .chip:hover { transform: translateY(-1px); border-color: var(--ink); }
+  .chip.on {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+    transform: rotate(-1.4deg);
+  }
+  .chip.on::after {
+    content: "✓";
+    margin-left: 8px;
+    color: var(--accent);
+  }
+
+  .hp { position: absolute; left: -9999px; }
+
+  .form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    padding-top: 26px;
+    border-top: var(--hair);
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  .disclaimer {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    max-width: 36ch;
+    line-height: 1.5;
+  }
+
+  .submit {
+    appearance: none;
+    border: var(--thick);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 18px;
+    letter-spacing: 0.01em;
+    padding: 18px 28px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 200ms ease, box-shadow 200ms ease;
+    box-shadow: 4px 4px 0 0 var(--ink);
+  }
+  .submit:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 0 var(--ink);
+  }
+  .submit:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 0 var(--ink);
+  }
+  .submit .arrow {
+    display: inline-block;
+    transition: transform 220ms ease;
+  }
+  .submit:hover .arrow { transform: translateX(6px); }
+  .submit[disabled] { opacity: 0.6; cursor: not-allowed; }
+  .submit.success { background: var(--ink); color: var(--paper); }
+
+  /* ─── Sidebar field guide ─────────────────────────────────── */
+  .sidebar { position: sticky; top: 64px; }
+  .guide {
+    border: var(--hair);
+    background: var(--paper-2);
+    padding: 26px 24px;
+    position: relative;
+  }
+  .guide::before {
+    content: "FIELD NOTES";
+    position: absolute;
+    top: -10px;
+    left: 18px;
+    background: var(--paper);
+    padding: 0 10px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+  }
+  .guide h3 {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 28px;
+    font-weight: 400;
+    margin: 0 0 16px;
+    line-height: 1.05;
+  }
+  .guide ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+    counter-reset: g;
+  }
+  .guide li {
+    counter-increment: g;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+  .guide li::before {
+    content: counter(g, decimal-leading-zero);
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    padding-top: 4px;
+  }
+  .guide .meta {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: var(--hair);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: grid;
+    gap: 6px;
+  }
+  .guide .meta span b { color: var(--ink); font-weight: 500; }
+
+  /* ─── Board ─────────────────────────────────────────────── */
+  .board-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .filters {
+    display: inline-flex;
+    border: var(--thick);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .filters button {
+    appearance: none;
+    background: var(--paper);
+    border: 0;
+    padding: 12px 20px;
+    cursor: pointer;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+  }
+  .filters button + button { border-left: var(--hair); }
+  .filters button.on { background: var(--ink); color: var(--paper); }
+
+  .board-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .board-meta b { color: var(--ink); font-weight: 500; }
+
+  .board-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    border: var(--hair);
+    background: var(--paper);
+    padding: 22px;
+    position: relative;
+    transition: transform 200ms ease, box-shadow 200ms ease;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 240px;
+  }
+  .card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 0 var(--ink);
+    border-color: var(--ink);
+  }
+  .card .type-tag {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border: var(--hair);
+  }
+  .card[data-type="project"] .type-tag { background: var(--accent); border-color: var(--rule); }
+  .card[data-type="skill"] .type-tag { background: var(--paper-2); }
+
+  .card h4 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.05;
+    margin: 6px 0 0;
+    letter-spacing: -0.01em;
+    max-width: 18ch;
+  }
+  .card .by {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .card .by b { color: var(--ink); font-weight: 500; }
+  .card .body {
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    flex: 1;
+  }
+  .card .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .card .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border: var(--hair);
+    background: var(--paper-2);
+  }
+  .card .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: var(--hair);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .card .row a {
+    color: var(--ink);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card .row a:hover { color: var(--accent); }
+
+  /* ─── Footer ─────────────────────────────────────────────── */
+  .foot {
+    border-top: var(--thick);
+    padding: 56px 0 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+    align-items: end;
+  }
+  .foot .big {
+    font-family: var(--display);
+    font-size: clamp(48px, 8vw, 120px);
+    line-height: 0.88;
+    letter-spacing: -0.025em;
+    grid-column: 1 / 3;
+  }
+  .foot .big .it { font-style: italic; }
+  .foot .big .dot { color: var(--accent); }
+  .foot .meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: grid;
+    gap: 6px;
+    text-align: right;
+  }
+  @media (max-width: 720px) {
+    .foot { grid-template-columns: 1fr; }
+    .foot .big { grid-column: 1; }
+    .foot .meta { text-align: left; }
+  }
+
+  /* ─── Toast ─────────────────────────────────────────────── */
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(120%);
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 14px 22px;
+    border: var(--thick);
+    box-shadow: 4px 4px 0 0 var(--accent);
+    z-index: 100;
+    transition: transform 380ms cubic-bezier(.7,.1,.2,1);
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+
+<script type="text/babel">
+  const { useState, useMemo, useEffect, useRef } = React;
+
+  /* ─── Form ────────────────────────────────────────────────── */
+  const SKILLS = [
+    "Voice AI", "Automation", "RAG", "Agents",
+    "Frontend", "Backend", "Design", "Outbound / Sales",
+    "Strategy", "Other",
+  ];
+
+  function Field({ n, label, hint, children }) {
+    return (
+      <div className="field">
+        <div className="num">{String(n).padStart(2, "0")}</div>
+        <div>
+          <label>
+            {label}
+            {hint && <span className="hint">— {hint}</span>}
+          </label>
+          {children}
+        </div>
+      </div>
+    );
+  }
+
+  function ChipGroup({ value, onChange }) {
+    return (
+      <div className="chips">
+        {SKILLS.map((s) => {
+          const on = value.includes(s);
+          return (
+            <button
+              type="button"
+              key={s}
+              className={`chip${on ? " on" : ""}`}
+              onClick={() =>
+                onChange(on ? value.filter((v) => v !== s) : [...value, s])
+              }
+            >
+              {s}
+            </button>
+          );
+        })}
+      </div>
+    );
+  }
+
+  function PairForm({ mode, onSubmit }) {
+    const [name, setName] = useState("");
+    const [contact, setContact] = useState("");
+    const [body, setBody] = useState("");
+    const [skills, setSkills] = useState([]);
+    const [hp, setHp] = useState("");
+    const [sending, setSending] = useState(false);
+    const [done, setDone] = useState(false);
+
+    const isProj = mode === "project";
+    const valid = name.trim() && contact.trim() && body.trim() && skills.length > 0 && !hp;
+
+    const submit = (e) => {
+      e.preventDefault();
+      if (!valid || sending) return;
+      setSending(true);
+      setTimeout(() => {
+        setSending(false);
+        setDone(true);
+        onSubmit({ mode, name, contact, body, skills });
+        setTimeout(() => {
+          setDone(false);
+          setName(""); setContact(""); setBody(""); setSkills([]);
+        }, 1600);
+      }, 800);
+    };
+
+    return (
+      <form className="form-card" onSubmit={submit}>
+        <Field n={1} label="Your name / handle">
+          <input
+            className="input"
+            placeholder="Sara K. · @builder.eth"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            maxLength={64}
+          />
+        </Field>
+        <Field n={2} label="How to reach you" hint="email, twitter, signal, etc.">
+          <input
+            className="input"
+            placeholder="hello@example.com"
+            value={contact}
+            onChange={(e) => setContact(e.target.value)}
+            maxLength={120}
+          />
+        </Field>
+        <Field
+          n={3}
+          label={isProj ? "What you're building" : "What you bring"}
+          hint={isProj ? "scope, stage, why it's interesting" : "what you're great at, what's a fit"}
+        >
+          <textarea
+            className="textarea"
+            placeholder={
+              isProj
+                ? "A voice-first concierge for indie restaurants. MVP done, need RAG + outbound help."
+                : "Senior frontend / motion. 8 yrs shipping. Looking for a serious 0→1 with a strong founder."
+            }
+            rows={4}
+            value={body}
+            onChange={(e) => setBody(e.target.value)}
+            maxLength={800}
+          />
+        </Field>
+        <Field n={4} label={isProj ? "Skills you need" : "Skills you offer"} hint="pick all that apply">
+          <ChipGroup value={skills} onChange={setSkills} />
+        </Field>
+
+        <input
+          type="text"
+          className="hp"
+          tabIndex={-1}
+          autoComplete="off"
+          value={hp}
+          onChange={(e) => setHp(e.target.value)}
+          aria-hidden="true"
+          placeholder="Website (leave blank)"
+        />
+
+        <div className="form-footer">
+          <div className="disclaimer">
+            Visible to everyone with this link. Don't post anything you wouldn't share publicly.
+          </div>
+          <button
+            type="submit"
+            className={`submit${done ? " success" : ""}`}
+            disabled={!valid || sending}
+          >
+            {done ? (
+              <>POSTED <span className="arrow">✓</span></>
+            ) : sending ? (
+              <>SENDING<span className="arrow">…</span></>
+            ) : (
+              <>{isProj ? "POST PROJECT" : "POST SKILLS"} <span className="arrow">→</span></>
+            )}
+          </button>
+        </div>
+      </form>
+    );
+  }
+
+  /* ─── Board ──────────────────────────────────────────────── */
+  const SEED = [
+    {
+      type: "project",
+      title: "Voice concierge for indie restaurants",
+      by: "Sara K.",
+      body: "MVP shipped — handles reservations + waitlists over phone. Need RAG to fold in menus & specials, plus outbound to onboard 50 spots in Monmouth.",
+      tags: ["RAG", "Outbound / Sales", "Voice AI"],
+      posted: "2d",
+    },
+    {
+      type: "skill",
+      title: "Senior frontend / motion",
+      by: "Maya R.",
+      body: "8 yrs shipping React + Three.js. Looking for a serious 0→1 with a founder who already has signal. Equity-leaning.",
+      tags: ["Frontend", "Design"],
+      posted: "5h",
+    },
+    {
+      type: "project",
+      title: "Agent that fixes broken SQL pipelines",
+      by: "Aron T.",
+      body: "Closed beta with 3 data teams. Need a backend partner who knows postgres deeply + a designer who likes terminals.",
+      tags: ["Agents", "Backend", "Design"],
+      posted: "1d",
+    },
+    {
+      type: "skill",
+      title: "Eval & strategy",
+      by: "Pri V.",
+      body: "Built evals at two model labs. Happy to do paid strategy sprints or a deeper involvement if the problem is meaty.",
+      tags: ["Strategy", "Agents"],
+      posted: "3d",
+    },
+    {
+      type: "project",
+      title: "Cold-outbound assistant — but it's not awful",
+      by: "Dev M.",
+      body: "Already pulling $4k MRR from a wedge in real estate. Want someone obsessed with deliverability + an automations brain.",
+      tags: ["Automation", "Outbound / Sales"],
+      posted: "8h",
+    },
+    {
+      type: "skill",
+      title: "Voice AI infra",
+      by: "Lior H.",
+      body: "Built a sub-300ms agent loop for a YC co. Free Fridays. Want a project where latency actually matters.",
+      tags: ["Voice AI", "Backend"],
+      posted: "6d",
+    },
+    {
+      type: "project",
+      title: "RAG for orthodox-jewish caselaw",
+      by: "Yossi B.",
+      body: "Niche, but the wedge is real. Already have 14k docs cleaned. Need RAG + frontend that respects bilingual UX.",
+      tags: ["RAG", "Frontend"],
+      posted: "11d",
+    },
+    {
+      type: "skill",
+      title: "Brand & landing pages",
+      by: "Cam P.",
+      body: "Ex-art-director. Will do one strong landing + identity sprint per month, project-rate or equity. Pickier than you'd like.",
+      tags: ["Design", "Frontend"],
+      posted: "1d",
+    },
+  ];
+
+  function BoardCard({ item }) {
+    return (
+      <article className="card" data-type={item.type}>
+        <span className="type-tag">{item.type === "project" ? "PROJECT" : "SKILL"}</span>
+        <div className="by">
+          BY <b>{item.by}</b> · {item.posted} ago
+        </div>
+        <h4>{item.title}</h4>
+        <p className="body">{item.body}</p>
+        <div className="tags">
+          {item.tags.map((t) => (
+            <span key={t} className="tag">{t}</span>
+          ))}
+        </div>
+        <div className="row">
+          <span>↳ open</span>
+          <a href="#">reach out →</a>
+        </div>
+      </article>
+    );
+  }
+
+  function Board({ extra }) {
+    const [filter, setFilter] = useState("all");
+    const all = useMemo(() => [...extra, ...SEED], [extra]);
+    const items = useMemo(() => {
+      if (filter === "all") return all;
+      return all.filter((i) => i.type === filter);
+    }, [filter, all]);
+
+    return (
+      <>
+        <div className="board-controls">
+          <div className="filters">
+            {[
+              ["all", "All"],
+              ["project", "Projects"],
+              ["skill", "Skills"],
+            ].map(([k, label]) => (
+              <button
+                key={k}
+                className={filter === k ? "on" : ""}
+                onClick={() => setFilter(k)}
+              >
+                {label} ·{" "}
+                {k === "all"
+                  ? all.length
+                  : all.filter((i) => i.type === k).length}
+              </button>
+            ))}
+          </div>
+          <div className="board-meta">
+            <span>UPDATED <b>just now</b></span>
+            <span>·</span>
+            <span>LAKEWOOD <b>NJ</b></span>
+          </div>
+        </div>
+
+        <div className="board-grid">
+          {items.map((it, i) => (
+            <BoardCard item={it} key={i} />
+          ))}
+        </div>
+      </>
+    );
+  }
+
+  /* ─── App ────────────────────────────────────────────────── */
+  function App() {
+    const [mode, setMode] = useState("project");
+    const [toast, setToast] = useState(null);
+    const [extra, setExtra] = useState([]);
+    const formRef = useRef(null);
+
+    const switchTo = (next) => {
+      setMode(next);
+      setTimeout(() => {
+        formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 30);
+    };
+
+    const onSubmit = (data) => {
+      setExtra((prev) => [
+        {
+          type: data.mode,
+          title: data.body.split(/[.!?\n]/)[0].slice(0, 80) || "Untitled",
+          by: data.name,
+          body: data.body,
+          tags: data.skills,
+          posted: "now",
+        },
+        ...prev,
+      ]);
+      setToast(data.mode === "project" ? "Project posted ✦ board updated" : "Skills posted ✦ board updated");
+      setTimeout(() => setToast(null), 2600);
+    };
+
+    return (
+      <>
+        <div className="tape">
+          <div className="tape-inner">
+            <div className="tape-track">
+              <span>Pair up · Live</span>
+              <span>Lakewood / NJ · AI builders</span>
+              <span>Compensation figured out 1:1</span>
+              <span>Equity · Barter · Cash</span>
+              <span>Updated weekly</span>
+              <span>Pair up · Live</span>
+              <span>Lakewood / NJ · AI builders</span>
+              <span>Compensation figured out 1:1</span>
+              <span>Equity · Barter · Cash</span>
+              <span>Updated weekly</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="shell">
+          <div className="topbar">
+            <div className="brand">
+              <span className="mark" aria-hidden="true"></span>
+              <span>Works</span>
+              <span className="vol">vol. 02 / 2026</span>
+            </div>
+            <nav>
+              <a href="#post">Post</a>
+              <a href="#board">Board</a>
+              <a href="#about">About</a>
+            </nav>
+            <div className="stamp">Lakewood · NJ</div>
+          </div>
+
+          <section className="hero">
+            <div className="corner tr">
+              <span className="big">42</span>
+              posts live
+              <br />
+              <span className="dot">●</span> 9 in last 48h
+            </div>
+
+            <div className="live-pill">
+              <span className="live-dot" aria-hidden="true"></span>
+              Pair up · Live · Vol. 02
+            </div>
+
+            <h1>
+              Got a <span className="it">project</span>?<br />
+              Let's help each<br />
+              other <span className="underlined">ship it</span>
+              <span style={{ color: "var(--accent)" }}>.</span>
+            </h1>
+
+            <p className="lede">
+              A simple board for the local AI builder community. Working on something
+              that needs another pair of hands? Got skills sitting idle? Post it.
+              Find someone. <em>Help each other ship.</em> Compensation, barter,
+              equity — figure it out one-on-one once you've connected.
+            </p>
+
+            <div className="hero-cta">
+              <button
+                className={`btn-big ${mode === "project" ? "is-primary" : ""}`}
+                onClick={() => switchTo("project")}
+              >
+                <span className="num">01</span>
+                I have a project
+                <span className="arrow">→</span>
+              </button>
+              <button
+                className={`btn-big ${mode === "skill" ? "is-primary" : ""}`}
+                onClick={() => switchTo("skill")}
+              >
+                <span className="num">02</span>
+                I have skills
+                <span className="arrow">→</span>
+              </button>
+            </div>
+          </section>
+
+          <section className="section" id="post" ref={formRef}>
+            <div className="section-head">
+              <div className="kicker">
+                § One — Post<br />
+                Takes 30s · free
+              </div>
+              <h2>
+                {mode === "project" ? (
+                  <>Post a <span className="it">project.</span></>
+                ) : (
+                  <>Post your <span className="it">skills.</span></>
+                )}
+              </h2>
+            </div>
+
+            <div className="modeswitch" role="tablist" aria-label="Post type">
+              <button
+                role="tab"
+                className={mode === "project" ? "active" : ""}
+                onClick={() => setMode("project")}
+              >
+                ↳ Project
+              </button>
+              <button
+                role="tab"
+                className={mode === "skill" ? "active" : ""}
+                onClick={() => setMode("skill")}
+              >
+                ↳ Skills
+              </button>
+              <span
+                className="glide"
+                style={{ transform: `translateX(${mode === "skill" ? "100%" : "0%"})` }}
+              />
+            </div>
+
+            <div className="form-wrap">
+              <PairForm mode={mode} onSubmit={onSubmit} />
+
+              <aside className="sidebar">
+                <div className="guide">
+                  <h3>
+                    {mode === "project"
+                      ? "How to write a good project post."
+                      : "How to write a good skills post."}
+                  </h3>
+                  <ol>
+                    {mode === "project" ? (
+                      <>
+                        <li>Be specific about stage. MVP? Prototype? Idea?</li>
+                        <li>Say what's working — traction earns replies.</li>
+                        <li>Name the exact skills you actually need.</li>
+                        <li>Hint at compensation. Equity, paid, barter.</li>
+                      </>
+                    ) : (
+                      <>
+                        <li>Lead with the work, not the title.</li>
+                        <li>Say how much time you can give.</li>
+                        <li>Pick 2–3 skills max. Sharp beats broad.</li>
+                        <li>Mention what would make you say yes.</li>
+                      </>
+                    )}
+                  </ol>
+                  <div className="meta">
+                    <span>Avg. reply <b>11h</b></span>
+                    <span>Pairings to date <b>18</b></span>
+                    <span>Anti-spam <b>on</b></span>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <section className="section" id="board">
+            <div className="section-head">
+              <div className="kicker">
+                § Two — Read<br />
+                Browse the board
+              </div>
+              <h2>The <span className="it">board.</span></h2>
+            </div>
+            <Board extra={extra} />
+          </section>
+
+          <footer className="foot" id="about">
+            <div className="big">
+              Help<br />
+              each other <span className="it">ship</span>
+              <span className="dot">.</span>
+            </div>
+            <div className="meta">
+              <span>WORKS</span>
+              <span>A community pairing board</span>
+              <span>for AI builders.</span>
+              <span style={{ marginTop: 12 }}>Lakewood, NJ</span>
+              <span>© MMXXVI</span>
+            </div>
+          </footer>
+        </div>
+
+        <div className={`toast${toast ? " show" : ""}`}>
+          <span className="dot" aria-hidden="true" />
+          {toast}
+        </div>
+      </>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
